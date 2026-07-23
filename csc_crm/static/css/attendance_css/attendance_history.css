@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 body{
     background:whitesmoke;
     color:rgb(30, 42, 120);
@@ -13,10 +14,31 @@ body{
     gap: 10px;
     margin-top: 15px;
 }
+=======
+:root{
+    --ah-navy:rgb(30, 42, 120);
+    --ah-navy-dark:#1a2260;
+    --ah-gold:rgb(255, 202, 43);
+    --ah-bg:#f5f6fb;
+    --ah-border:#e7e9f3;
+    --ah-text-muted:#8b90a6;
+    --ah-radius:12px;
+}
+
+body{
+    background:var(--ah-bg);
+    color:var(--ah-navy);
+    font-family:'Segoe UI',sans-serif;
+    padding:10px;
+    font-size:13px;
+}
+
+>>>>>>> ad37152 (Your new commit message)
 /* MAIN CONTENT */
 
 .main-content{
     margin-left:240px;
+<<<<<<< HEAD
     padding:18px 22px;
     min-height:100vh;
     background:whitesmoke;
@@ -66,43 +88,380 @@ body{
 .table td{
     border-color:rgb(30, 42, 120);
     padding:14px;
+=======
+    padding:16px 20px;
+    min-height:100vh;
+    background:var(--ah-bg);
+    color:var(--ah-navy);
+}
+
+/* ============ PAGE HEADER CARD ============ */
+
+.page-header-card{
+    background:#fff;
+    border:1px solid var(--ah-border);
+    border-radius:var(--ah-radius);
+    padding:16px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-bottom:14px;
+    box-shadow:0 2px 6px rgba(30,42,120,.04);
+}
+
+.page-header-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.page-header-icon{
+    width:42px;
+    height:42px;
+    border-radius:10px;
+    background:#ece9ff;
+    color:var(--ah-navy);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:17px;
+    flex-shrink:0;
+}
+
+.page-title{
+    font-size:19px;
+    font-weight:700;
+    margin:0;
+    color:var(--ah-navy);
+}
+
+.page-subtitle{
+    margin:2px 0 0;
+    font-size:12px;
+    color:var(--ah-text-muted);
+}
+
+/* STAT STRIP */
+
+.stat-strip{
+    display:flex;
+    gap:22px;
+    flex-wrap:wrap;
+}
+
+.stat-chip{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.stat-icon{
+    width:32px;
+    height:32px;
+    border-radius:9px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:13px;
+    flex-shrink:0;
+}
+
+.stat-icon-purple{ background:#eceafd; color:#6d5bd0; }
+.stat-icon-green{ background:#e2f8ec; color:#1fa159; }
+.stat-icon-red{ background:#fde7e7; color:#e0453f; }
+.stat-icon-amber{ background:#fdf1de; color:#d99a1e; }
+
+.stat-label{
+    margin:0;
+    font-size:11px;
+    color:var(--ah-text-muted);
+    font-weight:600;
+}
+
+.stat-value{
+    margin:1px 0 0;
+    font-size:17px;
+    font-weight:700;
+    color:var(--ah-navy);
+}
+
+.stat-value-green{ color:#1fa159; }
+.stat-value-red{ color:#e0453f; }
+.stat-value-amber{ color:#d99a1e; }
+
+/* ============ FILTER FORM ============ */
+
+.filter-form{
+    background:#fff;
+    border:1px solid var(--ah-border);
+    border-radius:var(--ah-radius);
+    padding:16px 18px 12px;
+    margin-bottom:12px;
+    box-shadow:0 2px 6px rgba(30,42,120,.04);
+}
+
+.filter-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:14px;
+    width:100%;
+}
+
+.field-group{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.field-group label{
+    font-size:11.5px;
+    font-weight:700;
+    color:var(--ah-navy);
+}
+
+.input-icon{
+    position:relative;
+    display:flex;
+    align-items:center;
+}
+
+.input-icon i{
+    position:absolute;
+    left:10px;
+    font-size:12px;
+    color:var(--ah-text-muted);
+    pointer-events:none;
+}
+
+.input-icon input{
+    padding-left:30px;
+}
+
+.filter-form input,
+.filter-form select{
+    width:100%;
+    height:36px;
+    font-size:12.5px;
+    border:1px solid var(--ah-border);
+    border-radius:8px;
+    padding:0 10px;
+    background:#fbfbfe;
+    color:var(--ah-navy);
+}
+
+.filter-form input:focus,
+.filter-form select:focus{
+    outline:none;
+    border-color:var(--ah-navy);
+    background:#fff;
+}
+
+.filter-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:10px;
+    margin-top:14px;
+}
+
+.filter-actions button{
+    height:34px;
+    padding:0 16px;
+    border-radius:8px;
+    font-size:12.5px;
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    border:1px solid var(--ah-border);
+    background:#fff;
+    color:var(--ah-navy);
+    cursor:pointer;
+}
+
+.filter-actions .btn-search{
+    background:var(--ah-gold);
+    border-color:var(--ah-gold);
+    color:var(--ah-navy);
+}
+
+.filter-actions .btn-search:hover{
+    background:var(--ah-navy);
+    color:var(--ah-gold);
+}
+
+.clear-btn:hover{
+    background:#f2f3f9;
+}
+
+/* ============ DOWNLOAD BAR ============ */
+
+.download-form{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    margin-bottom:14px;
+}
+
+.format-box select{
+    height:36px;
+    min-width:150px;
+    border-radius:8px;
+    border:1px solid var(--ah-border);
+    font-size:12.5px;
+    padding:0 10px;
+    background:#fff;
+    color:var(--ah-navy);
+}
+
+.down{
+    height:36px;
+    padding:0 16px;
+    background:#fff;
+    border:1.5px solid var(--ah-gold);
+    color:var(--ah-navy);
+    border-radius:8px;
+    font-size:12.5px;
+    font-weight:600;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    cursor:pointer;
+}
+
+.down:hover{
+    background:var(--ah-gold);
+}
+
+.selected-count-label{
+    display:flex;
+    align-items:center;
+    font-size:12px;
+    font-weight:600;
+    color:var(--ah-navy);
+    background:#fdf1de;
+    padding:0 12px;
+    border-radius:8px;
+    height:36px;
+}
+
+/* ============ TABLE CARD ============ */
+
+.report-card{
+    background:#fff;
+    border:1px solid var(--ah-border);
+    border-radius:var(--ah-radius);
+    overflow:hidden;
+    box-shadow:0 2px 6px rgba(30,42,120,.04);
+}
+
+.table{
+    margin:0;
+    color:var(--ah-navy);
+    font-size:12.5px;
+}
+
+.table thead{
+    background:var(--ah-navy);
+    color:var(--ah-gold);
+}
+
+.table th{
+    color:#fff;
+    border-color:var(--ah-navy-dark);
+    padding:11px 12px;
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:0.4px;
+    background-color:var(--ah-navy);
+    white-space:nowrap;
+}
+
+.table td{
+    border-color:var(--ah-border);
+    padding:10px 12px;
+>>>>>>> ad37152 (Your new commit message)
     vertical-align:middle;
 }
 
 .table tr{
+<<<<<<< HEAD
     background-color: white;
 }
 
 .table tbody tr:hover{
     background:rgb(255, 202, 43);
+=======
+    background-color:#fff;
+}
+
+.table tbody tr:hover{
+    background:#fbf7e6;
+}
+
+.col-check{
+    width:40px;
+    text-align:center;
+}
+
+.col-actions{
+    width:44px;
+    text-align:center;
+    position:relative;
+>>>>>>> ad37152 (Your new commit message)
 }
 
 /* STATUS BADGES */
 
 .badge-present{
+<<<<<<< HEAD
     background:#14532d;
     color:#4ade80;
     padding:8px 14px;
     border-radius:20px;
     font-size:12px;
+=======
+    background:#e2f8ec;
+    color:#1fa159;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:11px;
+>>>>>>> ad37152 (Your new commit message)
     font-weight:600;
 }
 
 .badge-absent{
+<<<<<<< HEAD
     background:#450a0a;
     color:#f87171;
     padding:8px 14px;
     border-radius:20px;
     font-size:12px;
+=======
+    background:#fde7e7;
+    color:#e0453f;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:11px;
+>>>>>>> ad37152 (Your new commit message)
     font-weight:600;
 }
 
 .badge-late{
+<<<<<<< HEAD
     background:#78350f;
     color:#fbbf24;
     padding:8px 14px;
     border-radius:20px;
     font-size:12px;
+=======
+    background:#fdf1de;
+    color:#d99a1e;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:11px;
+>>>>>>> ad37152 (Your new commit message)
     font-weight:600;
 }
 
@@ -111,35 +470,58 @@ body{
 .empty-row{
     text-align:center;
     color:#94a3b8;
+<<<<<<< HEAD
     padding:30px !important;
+=======
+    padding:26px !important;
+>>>>>>> ad37152 (Your new commit message)
 }
 
 .student-info{
     display:flex;
     align-items:center;
+<<<<<<< HEAD
     gap:10px;
 }
 
 .student-avatar-img{
     width:35px;
     height:35px;
+=======
+    gap:9px;
+}
+
+.student-avatar-img{
+    width:30px;
+    height:30px;
+>>>>>>> ad37152 (Your new commit message)
     border-radius:50%;
     object-fit:cover;
 }
 
 .student-avatar{
+<<<<<<< HEAD
     width:35px;
     height:35px;
+=======
+    width:30px;
+    height:30px;
+>>>>>>> ad37152 (Your new commit message)
     border-radius:50%;
     display:flex;
     align-items:center;
     justify-content:center;
+<<<<<<< HEAD
     font-size:12px;
+=======
+    font-size:11px;
+>>>>>>> ad37152 (Your new commit message)
     font-weight:600;
     color:#fff;
     background:#6366f1;
 }
 
+<<<<<<< HEAD
 .filter-form{
     display:flex;
     gap:12px;
@@ -159,18 +541,156 @@ body{
     width:180px;
 }
 
+=======
+.student-detail-btn{
+    color:var(--ah-navy);
+    font-weight:600;
+    font-size:12.5px;
+}
+
+.student-detail-btn:hover{
+    text-decoration:underline;
+}
+
+/* ============ ROW ACTION MENU (3 DOTS) ============ */
+
+.row-menu{
+    position:relative;
+    display:inline-block;
+}
+
+.row-menu-btn{
+    width:26px;
+    height:26px;
+    border:none;
+    background:transparent;
+    color:var(--ah-text-muted);
+    border-radius:6px;
+    cursor:pointer;
+    font-size:13px;
+}
+
+.row-menu-btn:hover{
+    background:#f0f1f7;
+    color:var(--ah-navy);
+}
+
+.row-menu-dropdown{
+    display:none;
+    position:absolute;
+    right:0;
+    top:30px;
+    background:#fff;
+    border:1px solid var(--ah-border);
+    border-radius:8px;
+    box-shadow:0 8px 22px rgba(30,42,120,.14);
+    min-width:120px;
+    z-index:500;
+    overflow:hidden;
+}
+
+.row-menu.open .row-menu-dropdown{
+    display:block;
+}
+
+.row-menu-item{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 12px;
+    font-size:12px;
+    color:var(--ah-navy);
+    white-space:nowrap;
+}
+
+.row-menu-item:hover{
+    background:#f5f6fb;
+}
+
+.row-view-btn i{ color:#2563eb; }
+.row-edit-btn i{ color:#d99a1e; }
+
+/* ============ TABLE FOOTER / PAGINATION ============ */
+
+.table-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 16px;
+    flex-wrap:wrap;
+    gap:10px;
+    border-top:1px solid var(--ah-border);
+}
+
+.footer-count{
+    margin:0;
+    font-size:12px;
+    color:var(--ah-text-muted);
+}
+
+.pagination-box{
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.page-btn{
+    width:28px;
+    height:28px;
+    border-radius:7px;
+    border:1px solid var(--ah-border);
+    background:#fff;
+    color:var(--ah-navy);
+    font-size:12px;
+    cursor:pointer;
+}
+
+.page-btn.active{
+    background:var(--ah-navy);
+    color:#fff;
+    border-color:var(--ah-navy);
+}
+
+.page-btn:hover:not(.active){
+    background:#f2f3f9;
+}
+
+.page-dots{
+    color:var(--ah-text-muted);
+    font-size:12px;
+    padding:0 2px;
+}
+
+.page-size-select{
+    height:28px;
+    border-radius:7px;
+    border:1px solid var(--ah-border);
+    font-size:11.5px;
+    padding:0 8px;
+    margin-left:8px;
+    color:var(--ah-navy);
+    background:#fff;
+}
+
+/* ============ MODAL ============ */
+
+>>>>>>> ad37152 (Your new commit message)
 .modal{
     display:none;
     position:fixed;
     inset:0;
     background:rgba(0,0,0,.55);
     z-index:99999;
+<<<<<<< HEAD
 
+=======
+>>>>>>> ad37152 (Your new commit message)
     justify-content:center;
     align-items:center;
 }
 
 .modal-content{
+<<<<<<< HEAD
     width:480px;
     max-width:95%;
     padding:0;
@@ -188,10 +708,29 @@ body{
 .modal-content h4{
     padding:0 20px;
     color:#111827;
+=======
+    width:440px;
+    max-width:95%;
+    padding:0;
+    overflow:hidden;
+    border-radius:16px;
+    border:none;
+    background:#fff;
+    color:#111827;
+    box-shadow:0 20px 50px rgba(0,0,0,.35);
+    font-size:13px;
+}
+
+.modal-content h4{
+    padding:0 18px;
+    color:#111827;
+    font-size:13.5px;
+>>>>>>> ad37152 (Your new commit message)
 }
 
 #closeModal{
     position:absolute;
+<<<<<<< HEAD
     top:15px;
     right:20px;
 
@@ -199,6 +738,13 @@ body{
     font-weight:bold;
     color:white;
 
+=======
+    top:12px;
+    right:16px;
+    font-size:26px;
+    font-weight:bold;
+    color:#fff;
+>>>>>>> ad37152 (Your new commit message)
     cursor:pointer;
     line-height:1;
 }
@@ -209,22 +755,35 @@ body{
 
 .stats{
     display:flex;
+<<<<<<< HEAD
     background:white;
     margin:0;
     padding:20px;
     gap:15px;
+=======
+    background:#fff;
+    margin:0;
+    padding:16px;
+    gap:12px;
+>>>>>>> ad37152 (Your new commit message)
 }
 
 .stats div{
     flex:1;
     background:#f8fafc;
+<<<<<<< HEAD
     border-radius:12px;
     padding:18px;
+=======
+    border-radius:10px;
+    padding:14px;
+>>>>>>> ad37152 (Your new commit message)
     text-align:center;
 }
 
 .stats h2{
     margin:0;
+<<<<<<< HEAD
     font-size:32px;
     font-weight:700;
 }
@@ -245,22 +804,50 @@ body{
     padding:20px;
     background:white;
     max-height:250px;
+=======
+    font-size:26px;
+    font-weight:700;
+}
+
+.stats p{
+    font-size:11.5px;
+    color:var(--ah-text-muted);
+}
+
+.stats div:nth-child(1) h2{ color:#16a34a; }
+.stats div:nth-child(2) h2{ color:#dc2626; }
+.stats div:nth-child(3) h2{ color:#f59e0b; }
+
+#timeline{
+    padding:16px 18px;
+    background:#fff;
+    max-height:220px;
+>>>>>>> ad37152 (Your new commit message)
     overflow-y:auto;
 }
 
 .timeline-item{
     display:flex;
     justify-content:space-between;
+<<<<<<< HEAD
 
     padding:12px 14px;
     margin-bottom:10px;
 
     background:#f1f5f9;
     border-radius:10px;
+=======
+    padding:10px 12px;
+    margin-bottom:8px;
+    font-size:12px;
+    background:#f1f5f9;
+    border-radius:9px;
+>>>>>>> ad37152 (Your new commit message)
 }
 
 .student-header{
     background:linear-gradient(135deg,#2563eb,#1d4ed8);
+<<<<<<< HEAD
     color:white;
 
     padding:24px;
@@ -268,10 +855,18 @@ body{
     align-items:center;
     gap:15px;
 
+=======
+    color:#fff;
+    padding:20px;
+    display:flex;
+    align-items:center;
+    gap:13px;
+>>>>>>> ad37152 (Your new commit message)
     position:relative;
 }
 
 .student-avatar-modal{
+<<<<<<< HEAD
     width:68px;
     height:68px;
     border-radius:50%;
@@ -286,12 +881,29 @@ body{
     align-items:center;
     justify-content:center;
 
+=======
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    background:#ef4444;
+    color:#fff;
+    font-size:22px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+>>>>>>> ad37152 (Your new commit message)
     border:3px solid rgba(255,255,255,.25);
 }
 
 .student-photo-modal{
+<<<<<<< HEAD
     width:70px;
     height:70px;
+=======
+    width:58px;
+    height:58px;
+>>>>>>> ad37152 (Your new commit message)
     border-radius:50%;
     object-fit:cover;
     border:3px solid rgba(255,255,255,.25);
@@ -299,6 +911,7 @@ body{
 
 #studentName{
     margin:0;
+<<<<<<< HEAD
     font-size:28px;
     font-weight:700;
     color:white;
@@ -306,6 +919,16 @@ body{
 
 #studentInfo{
     margin-top:4px;
+=======
+    font-size:20px;
+    font-weight:700;
+    color:#fff;
+}
+
+#studentInfo{
+    margin-top:3px;
+    font-size:12px;
+>>>>>>> ad37152 (Your new commit message)
     color:#dbeafe;
 }
 
@@ -313,6 +936,7 @@ a{
     text-decoration:none;
 }
 
+<<<<<<< HEAD
 .student-avatar {
     width: 40px;
     height: 40px;
@@ -357,6 +981,16 @@ a{
 .btn:hover{
     background-color: rgb(30, 42, 120);
     color: rgb(255, 202, 43);
+=======
+.btn{
+    background-color:var(--ah-gold);
+    color:var(--ah-navy);
+}
+
+.btn:hover{
+    background-color:var(--ah-navy);
+    color:var(--ah-gold);
+>>>>>>> ad37152 (Your new commit message)
 }
 
 /* =========================
@@ -364,6 +998,7 @@ a{
 ========================= */
 @media (max-width: 1024px) {
 
+<<<<<<< HEAD
     .main-content {
         margin-left: 0;
         padding: 15px;
@@ -380,11 +1015,28 @@ a{
 }
 
 
+=======
+    .main-content{
+        margin-left:0;
+        padding:14px;
+    }
+
+    .filter-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .stat-strip{
+        gap:16px;
+    }
+}
+
+>>>>>>> ad37152 (Your new commit message)
 /* =========================
    MOBILE
 ========================= */
 @media (max-width: 768px) {
 
+<<<<<<< HEAD
     body {
         zoom: 100%;
         padding: 0;
@@ -432,6 +1084,54 @@ a{
 
     .down {
         width: 50%;
+=======
+    body{
+        padding:0;
+    }
+
+    .main-content{
+        margin-left:0;
+        padding:10px;
+    }
+
+    .page-header-card{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .stat-strip{
+        width:100%;
+        justify-content:space-between;
+    }
+
+    .page-title{
+        font-size:17px;
+    }
+
+    .filter-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .filter-actions{
+        flex-direction:column;
+    }
+
+    .filter-actions button{
+        width:100%;
+        justify-content:center;
+    }
+
+    .format-box{
+        width:100%;
+    }
+
+    .format-box select{
+        width:100%;
+    }
+
+    .down{
+        width:50%;
+>>>>>>> ad37152 (Your new commit message)
     }
 
     .download-form{
@@ -440,6 +1140,7 @@ a{
 
     .format-box,
     .down{
+<<<<<<< HEAD
         width:50%;
     }
 
@@ -465,11 +1166,35 @@ a{
     .student-avatar-img{
         width:28px;
         height:28px;
+=======
+        width:100%;
+        justify-content:center;
+    }
+
+    .table-responsive{
+        overflow-x:auto;
+    }
+
+    .table{
+        min-width:820px;
+    }
+
+    .table th,
+    .table td{
+        white-space:nowrap;
+    }
+
+    .student-avatar,
+    .student-avatar-img{
+        width:26px;
+        height:26px;
+>>>>>>> ad37152 (Your new commit message)
         font-size:10px;
     }
 
     .student-avatar-modal,
     .student-photo-modal{
+<<<<<<< HEAD
         width:50px;
         height:50px;
     }
@@ -510,11 +1235,52 @@ a{
 }
 
 
+=======
+        width:46px;
+        height:46px;
+    }
+
+    .modal-content{
+        width:95%;
+        max-height:90vh;
+        overflow-y:auto;
+    }
+
+    .student-header{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    #studentName{
+        font-size:18px;
+    }
+
+    .stats{
+        flex-direction:column;
+    }
+
+    .stats div{
+        width:100%;
+    }
+
+    .timeline-item{
+        flex-direction:column;
+        gap:4px;
+    }
+
+    .table-footer{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+
+>>>>>>> ad37152 (Your new commit message)
 /* =========================
    SMALL MOBILE
 ========================= */
 @media (max-width: 480px) {
 
+<<<<<<< HEAD
     .page-title {
         font-size: 18px;
     }
@@ -541,5 +1307,29 @@ a{
 
     .timeline-item {
         font-size: 13px;
+=======
+    .page-title{
+        font-size:16px;
+    }
+
+    #studentName{
+        font-size:16px;
+    }
+
+    .table td{
+        padding:8px 6px;
+    }
+
+    .stats h2{
+        font-size:20px;
+    }
+
+    .modal-content h4{
+        font-size:13px;
+    }
+
+    .timeline-item{
+        font-size:11.5px;
+>>>>>>> ad37152 (Your new commit message)
     }
 }

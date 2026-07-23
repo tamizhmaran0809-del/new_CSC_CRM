@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 
+=======
+>>>>>>> ad37152 (Your new commit message)
 :root{
 
     --primary:#262170;
@@ -29,16 +32,33 @@
     zoom: 40%;
 }
 
+<<<<<<< HEAD
+=======
+body{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    overflow-x:hidden;
+}
+
+>>>>>>> ad37152 (Your new commit message)
 .main-content{
 
     margin-left:240px;
 
+<<<<<<< HEAD
     padding:20px;
 
     min-height:100vh;
 
     background:whitesmoke;
     
+=======
+    padding:18px;
+
+    min-height:100vh;
+
+    background:#f4f5fa;
+
+>>>>>>> ad37152 (Your new commit message)
 
 }
 /* Top header*/
@@ -48,22 +68,38 @@
     justify-content:space-between;
     align-items:flex-start;
     gap:20px;
+<<<<<<< HEAD
     margin-bottom:20px;
+=======
+    margin-bottom:16px;
+>>>>>>> ad37152 (Your new commit message)
 
 }
 
 .top-header h1{
 
+<<<<<<< HEAD
     font-size:22px;
     font-weight:700;
     color:var(--text);
     margin-bottom:6px;
+=======
+    font-size:18px;
+    font-weight:700;
+    color:var(--text);
+    margin-bottom:4px;
+    letter-spacing:-0.2px;
+>>>>>>> ad37152 (Your new commit message)
 
 }
 
 .top-header p{
 
+<<<<<<< HEAD
     font-size:13px;
+=======
+    font-size:11px;
+>>>>>>> ad37152 (Your new commit message)
     color:var(--muted);
     margin:0;
 
@@ -73,6 +109,7 @@
 
     display:flex;
     align-items:center;
+<<<<<<< HEAD
     gap:12px;
 
 }
@@ -112,14 +149,66 @@
     gap:12px;
 
 }
+=======
+    gap:10px;
+
+}
+
+.live-sync{
+
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:999px;
+    padding:5px 10px;
+    font-size:10px;
+    font-weight:600;
+    color:var(--muted);
+
+}
+
+.live-sync .dot{
+
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:var(--success);
+    display:inline-block;
+
+}
+
+.notification-icon{
+
+    width:32px;
+    height:32px;
+    border-radius:50%;
+    background:var(--white);
+    border:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:13px;
+    color:var(--primary);
+
+}
+
+>>>>>>> ad37152 (Your new commit message)
 /*main card*/
 .tracker-container{
 
     background:var(--white);
 
+<<<<<<< HEAD
     padding:22px;
 
     border-radius:18px;
+=======
+    padding:16px;
+
+    border-radius:14px;
+>>>>>>> ad37152 (Your new commit message)
 
     box-shadow:var(--shadow);
 
@@ -132,7 +221,11 @@
     justify-content:space-between;
     align-items:center;
 
+<<<<<<< HEAD
     margin-bottom:18px;
+=======
+    margin-bottom:14px;
+>>>>>>> ad37152 (Your new commit message)
 
 }
 
@@ -140,16 +233,35 @@
 
     display:flex;
     align-items:center;
+<<<<<<< HEAD
     gap:10px;
+=======
+    gap:8px;
+
+}
+
+.critical-title i{
+
+    font-size:14px;
+    color:var(--danger);
+>>>>>>> ad37152 (Your new commit message)
 
 }
 
 .critical-title h3{
 
+<<<<<<< HEAD
     font-size:18px;
     font-weight:700;
 
     color:var(--danger);
+=======
+    font-size:13px;
+    font-weight:700;
+
+    color:var(--danger);
+    margin:0;
+>>>>>>> ad37152 (Your new commit message)
 
 }
 
@@ -159,11 +271,19 @@
 
     color:var(--white);
 
+<<<<<<< HEAD
     padding:6px 12px;
 
     border-radius:8px;
 
     font-size:11px;
+=======
+    padding:4px 10px;
+
+    border-radius:999px;
+
+    font-size:10px;
+>>>>>>> ad37152 (Your new commit message)
 
     font-weight:700;
 
@@ -176,6 +296,7 @@
 
     justify-content:center;
 
+<<<<<<< HEAD
     min-width:70px;
 
     height:32px;
@@ -185,6 +306,17 @@
     border-radius:999px;
 
     font-size:10px;
+=======
+    min-width:56px;
+
+    height:26px;
+
+    padding:0 10px;
+
+    border-radius:999px;
+
+    font-size:9px;
+>>>>>>> ad37152 (Your new commit message)
 
     font-weight:700;
 
@@ -204,17 +336,26 @@
     display:grid;
 
     grid-template-columns:
+<<<<<<< HEAD
     repeat(auto-fit,minmax(160px,1fr));
 
     gap:10px;
 
     margin-bottom:20px;
+=======
+    repeat(auto-fit,minmax(140px,1fr));
+
+    gap:8px;
+
+    margin-bottom:14px;
+>>>>>>> ad37152 (Your new commit message)
 
 }
 
 .filter-input,
 .filter-select{
 
+<<<<<<< HEAD
     height:38px;
 
     font-size:12px;
@@ -244,11 +385,42 @@
     font-weight:600;
 
 }
+=======
+    height:32px;
+
+    font-size:10px;
+
+    border:1px solid var(--border);
+
+    border-radius:8px;
+
+    padding:0 10px;
+    color:var(--text);
+    background:var(--white);
+
+}
+
+.filter-input::placeholder{
+
+    color:#9ca3af;
+
+}
+
+.filter-input:focus,
+.filter-select:focus{
+
+    outline:none;
+    border-color:var(--primary);
+
+}
+
+>>>>>>> ad37152 (Your new commit message)
 /*table styles*/
 .table-responsive{
 
     overflow-x:auto;
 
+<<<<<<< HEAD
 }
 .attendance-table thead th{
 
@@ -257,11 +429,29 @@
     font-weight:700;
 
     padding:10px 6px;
+=======
+    -webkit-overflow-scrolling:touch;
+
+}
+.attendance-table thead th{
+
+    font-size:9px;
+
+    font-weight:700;
+
+    padding:8px 5px;
+
+    color:var(--white);
+    background:var(--primary);
+    text-transform:uppercase;
+    letter-spacing:0.3px;
+>>>>>>> ad37152 (Your new commit message)
 
 }
 
 .attendance-table tbody td{
 
+<<<<<<< HEAD
     font-size:11px;
 
     padding:10px 6px;
@@ -270,17 +460,41 @@
 
 
 }
+=======
+    font-size:10px;
+
+    padding:8px 5px;
+
+    vertical-align:middle;
+
+    border-bottom:1px solid var(--border);
+
+
+}
+
+.attendance-table tbody tr:hover{
+
+    background:#f9fafc;
+
+}
+
+>>>>>>> ad37152 (Your new commit message)
 /*stuent row*/
 .student-info{
 
     display:flex;
     align-items:center;
+<<<<<<< HEAD
     gap:10px;
+=======
+    gap:8px;
+>>>>>>> ad37152 (Your new commit message)
 
 }
 
 .student-avatar{
 
+<<<<<<< HEAD
     width:42px;
 
     height:42px;
@@ -288,6 +502,16 @@
     border-radius:50%;
 
     background:#f3f4f6;
+=======
+    width:30px;
+
+    height:30px;
+
+    border-radius:50%;
+
+    background:var(--primary);
+    color:var(--white);
+>>>>>>> ad37152 (Your new commit message)
 
     display:flex;
 
@@ -295,21 +519,39 @@
 
     justify-content:center;
 
+<<<<<<< HEAD
+=======
+    font-size:12px;
+
+>>>>>>> ad37152 (Your new commit message)
 }
 
 .student-info h6{
 
+<<<<<<< HEAD
     font-size:12px;
 
     margin-bottom:2px;
 
     font-weight:700;
+=======
+    font-size:10px;
+
+    margin-bottom:1px;
+
+    font-weight:700;
+    color:var(--text);
+>>>>>>> ad37152 (Your new commit message)
 
 }
 
 .student-info small{
 
+<<<<<<< HEAD
     font-size:10px;
+=======
+    font-size:9px;
+>>>>>>> ad37152 (Your new commit message)
 
     color:var(--muted);
 
@@ -323,6 +565,7 @@
 
     justify-content:center;
 
+<<<<<<< HEAD
     min-width:70px;
 
     height:30px;
@@ -336,6 +579,21 @@
     color: var(--white);
 
     font-size:10px;
+=======
+    min-width:56px;
+
+    height:24px;
+
+    padding:0 10px;
+
+    border-radius:999px;
+
+    background:#eef0fb;
+
+    color: var(--primary);
+
+    font-size:9px;
+>>>>>>> ad37152 (Your new commit message)
 
     font-weight:600;
 
@@ -351,11 +609,19 @@
 
     color:var(--white);
 
+<<<<<<< HEAD
     padding:7px 12px;
 
     border-radius:999px;
 
     font-size:11px;
+=======
+    padding:5px 10px;
+
+    border-radius:999px;
+
+    font-size:9px;
+>>>>>>> ad37152 (Your new commit message)
 
     font-weight:700;
 
@@ -370,22 +636,38 @@
 
 .observation-input{
 
+<<<<<<< HEAD
     width:120px;
     height:36px;
     font-size:11px;
+=======
+    width:100px;
+    height:30px;
+    font-size:9px;
+>>>>>>> ad37152 (Your new commit message)
 }
 
 .save-btn{
 
+<<<<<<< HEAD
     width:36px;
     height:36px;
+=======
+    width:30px;
+    height:30px;
+>>>>>>> ad37152 (Your new commit message)
     flex-shrink:0;
 }
 /*status badges*/
 .status-badge{
 
+<<<<<<< HEAD
     min-width: 90px;
     height: 34px;
+=======
+    min-width: 76px;
+    height: 26px;
+>>>>>>> ad37152 (Your new commit message)
 
     display: inline-flex;
     align-items: center;
@@ -393,6 +675,7 @@
 
     white-space: nowrap;
 
+<<<<<<< HEAD
     border-radius: 8px;
 
     font-size: 11px;
@@ -401,6 +684,16 @@
 }
 .notification-cell{
     min-width:150px;
+=======
+    border-radius: 999px;
+
+    font-size: 9px;
+    font-weight: 700;
+
+}
+.notification-cell{
+    min-width:130px;
+>>>>>>> ad37152 (Your new commit message)
     text-align:center;
 }
 
@@ -409,22 +702,39 @@
 }
 
 .status-badge i{
+<<<<<<< HEAD
     margin-right:6px;
+=======
+    margin-right:4px;
+    font-size:9px;
+>>>>>>> ad37152 (Your new commit message)
 }
 
 .pending{
 
+<<<<<<< HEAD
     background:var(--warning);
 
     color:var(--text);
+=======
+    background:#fff7d6;
+
+    color:#92400e;
+>>>>>>> ad37152 (Your new commit message)
 
 }
 
 .dispatched{
 
+<<<<<<< HEAD
     background:var(--success);
 
     color:var(--white);
+=======
+    background:#dcfce7;
+
+    color:var(--success);
+>>>>>>> ad37152 (Your new commit message)
 
 }
 /*button styles*/
@@ -436,6 +746,7 @@
 
     border:none;
 
+<<<<<<< HEAD
     padding:8px 12px;
 
     border-radius:8px;
@@ -443,11 +754,25 @@
     font-size:11px;
 
     font-weight:600;
+=======
+    padding:6px 10px;
+
+    border-radius:8px;
+
+    font-size:9px;
+
+    font-weight:700;
+    cursor:pointer;
+>>>>>>> ad37152 (Your new commit message)
 
 }
 .action-btn,
 .renotify-btn {
+<<<<<<< HEAD
     min-width: 110px;
+=======
+    min-width: 92px;
+>>>>>>> ad37152 (Your new commit message)
     white-space: nowrap;
 }
 
@@ -459,6 +784,7 @@
 
     border:1px solid var(--border);
 
+<<<<<<< HEAD
     padding:8px 12px;
 
     border-radius:8px;
@@ -466,24 +792,48 @@
     font-size:11px;
 
     font-weight:600;
+=======
+    padding:6px 10px;
+
+    border-radius:8px;
+
+    font-size:9px;
+
+    font-weight:700;
+    cursor:pointer;
+>>>>>>> ad37152 (Your new commit message)
 
 }
 /*clear btn*/
 .clear-btn{
 
+<<<<<<< HEAD
     height:38px;
 
     border:none;
 
     border-radius:10px;
+=======
+    height:32px;
+
+    border:none;
+
+    border-radius:8px;
+>>>>>>> ad37152 (Your new commit message)
 
     background:var(--primary);
 
     color:var(--white);
 
+<<<<<<< HEAD
     font-size:12px;
 
     font-weight:600;
+=======
+    font-size:10px;
+
+    font-weight:700;
+>>>>>>> ad37152 (Your new commit message)
 
     display:flex;
 
@@ -491,18 +841,38 @@
 
     justify-content:center;
 
+<<<<<<< HEAD
     gap:6px;
+=======
+    gap:5px;
+    cursor:pointer;
+
+}
+
+#showAllBtn{
+
+    background:var(--secondary);
+    color:var(--text);
+>>>>>>> ad37152 (Your new commit message)
 
 }
 
 /*admin notes*/
 .admin-notes input{
 
+<<<<<<< HEAD
     width:120px;
 
     height:34px;
 
     font-size:11px;
+=======
+    width:100px;
+
+    height:28px;
+
+    font-size:9px;
+>>>>>>> ad37152 (Your new commit message)
 
     border-radius:8px;
 
@@ -510,9 +880,15 @@
 
 .results-count {
 
+<<<<<<< HEAD
     margin-top: 10px;
 
     font-size: 11px;
+=======
+    margin-top: 8px;
+
+    font-size: 10px;
+>>>>>>> ad37152 (Your new commit message)
 
     font-weight: 600;
 
@@ -528,13 +904,21 @@
 
         flex-direction:column;
 
+<<<<<<< HEAD
         gap:12px;
+=======
+        gap:10px;
+>>>>>>> ad37152 (Your new commit message)
 
     }
 
     .tracker-container{
 
+<<<<<<< HEAD
         padding:15px;
+=======
+        padding:12px;
+>>>>>>> ad37152 (Your new commit message)
 
     }
 
@@ -544,7 +928,11 @@
 
         flex-direction:column;
 
+<<<<<<< HEAD
         gap:10px;
+=======
+        gap:8px;
+>>>>>>> ad37152 (Your new commit message)
 
     }
 
@@ -558,7 +946,11 @@
 
     .clear-btn{
 
+<<<<<<< HEAD
         height:40px;
+=======
+        height:34px;
+>>>>>>> ad37152 (Your new commit message)
 
         justify-content:center;
 
@@ -566,19 +958,31 @@
 
     .status-badge{
 
+<<<<<<< HEAD
         min-width:110px;
+=======
+        min-width:90px;
+>>>>>>> ad37152 (Your new commit message)
 
         text-align:center;
 
         white-space:nowrap;
 
+<<<<<<< HEAD
         font-size:11px;
+=======
+        font-size:9px;
+>>>>>>> ad37152 (Your new commit message)
 
     }
 
     .success-message{
 
+<<<<<<< HEAD
         font-size:10px;
+=======
+        font-size:9px;
+>>>>>>> ad37152 (Your new commit message)
 
         line-height:1.4;
 
@@ -586,13 +990,21 @@
 
     .attendance-table td{
 
+<<<<<<< HEAD
         min-width:120px;
+=======
+        min-width:100px;
+>>>>>>> ad37152 (Your new commit message)
 
     }
 
     .admin-notes input{
 
+<<<<<<< HEAD
         width:150px;
+=======
+        width:120px;
+>>>>>>> ad37152 (Your new commit message)
 
     }
 
@@ -606,11 +1018,16 @@
 
         width:100%;
 
+<<<<<<< HEAD
         padding:15px;
+=======
+        padding:12px;
+>>>>>>> ad37152 (Your new commit message)
 
     }
 
 }
+<<<<<<< HEAD
 .table-responsive{
 
     overflow-x:auto;
@@ -624,6 +1041,8 @@ body{
     overflow-x:hidden;
 
 }
+=======
+>>>>>>> ad37152 (Your new commit message)
 
 .sms-toast{
 
@@ -635,6 +1054,7 @@ body{
 
     background:var(--success);
 
+<<<<<<< HEAD
     color:var(--border);
 
     padding:14px 20px;
@@ -646,6 +1066,19 @@ body{
     font-weight:600;
 
     box-shadow:0 10px 25px var(--text);
+=======
+    color:var(--white);
+
+    padding:12px 18px;
+
+    border-radius:10px;
+
+    font-size:11px;
+
+    font-weight:600;
+
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+>>>>>>> ad37152 (Your new commit message)
 
     display:none;
 
@@ -661,8 +1094,22 @@ body{
 .attendance-table th{
 
     white-space:normal;
+<<<<<<< HEAD
     line-height:1.4;
     text-align:center;
+=======
+    line-height:1.3;
+    text-align:center;
+
+}
+
+.attendance-table th:first-child{
+    border-top-left-radius:8px;
+}
+
+.attendance-table th:last-child{
+    border-top-right-radius:8px;
+>>>>>>> ad37152 (Your new commit message)
 }
 
 .attendance-table td{
@@ -677,6 +1124,7 @@ body{
     align-items:center;
     justify-content:center;
 
+<<<<<<< HEAD
     min-width:140px;
     height:36px;
 
@@ -686,6 +1134,17 @@ body{
 
     font-size:11px;
     font-weight:600;
+=======
+    min-width:118px;
+    height:28px;
+
+    padding:0 10px;
+
+    border-radius:999px;
+
+    font-size:9px;
+    font-weight:700;
+>>>>>>> ad37152 (Your new commit message)
 }
 
 .stable{
@@ -714,12 +1173,17 @@ body{
 
     justify-content:center;
 
+<<<<<<< HEAD
     gap:8px;
+=======
+    gap:6px;
+>>>>>>> ad37152 (Your new commit message)
 
 }
 
 .admin-btn{
 
+<<<<<<< HEAD
     width:36px;
 
     height:36px;
@@ -727,22 +1191,43 @@ body{
     border:none;
 
     border-radius:8px;
+=======
+    width:28px;
+
+    height:28px;
+
+    border:none;
+
+    border-radius:7px;
+>>>>>>> ad37152 (Your new commit message)
 
     color:white;
 
     cursor:pointer;
+<<<<<<< HEAD
+=======
+    font-size:11px;
+>>>>>>> ad37152 (Your new commit message)
 
 }
 
 .edit-btn{
 
+<<<<<<< HEAD
     background:#262170;
+=======
+    background:var(--primary);
+>>>>>>> ad37152 (Your new commit message)
 
 }
 
 .view-btn{
 
+<<<<<<< HEAD
     background:#16a34a;
+=======
+    background:var(--success);
+>>>>>>> ad37152 (Your new commit message)
 
 }
 
@@ -754,6 +1239,7 @@ body{
     z-index:9999;
 }
 .custom-modal-content{
+<<<<<<< HEAD
     width:500px;
     max-width:90%;
     margin:100px auto;
@@ -762,6 +1248,24 @@ body{
     border-radius:12px;
 }
 
+=======
+    width:420px;
+    max-width:90%;
+    margin:100px auto;
+    background:#fff;
+    padding:18px;
+    border-radius:12px;
+}
+
+.custom-modal-content textarea{
+
+    font-size:11px;
+    border:1px solid var(--border);
+    border-radius:8px;
+
+}
+
+>>>>>>> ad37152 (Your new commit message)
 .modal-header{
 
     display:flex;
@@ -769,6 +1273,19 @@ body{
     justify-content:space-between;
 
     align-items:center;
+<<<<<<< HEAD
+=======
+    margin-bottom:10px;
+
+}
+
+.modal-header h5{
+
+    font-size:13px;
+    font-weight:700;
+    margin:0;
+    color:var(--text);
+>>>>>>> ad37152 (Your new commit message)
 
 }
 
@@ -776,9 +1293,16 @@ body{
 
     cursor:pointer;
 
+<<<<<<< HEAD
     font-size:24px;
 
     font-weight:bold;
+=======
+    font-size:20px;
+
+    font-weight:bold;
+    color:var(--muted);
+>>>>>>> ad37152 (Your new commit message)
 
 }
 
@@ -787,23 +1311,41 @@ body{
 
     text-align:center;
 
+<<<<<<< HEAD
     padding:40px 20px;
+=======
+    padding:32px 16px;
+>>>>>>> ad37152 (Your new commit message)
 
 }
 
 .empty-state i{
 
+<<<<<<< HEAD
     font-size:28px;
 
     color:var(--success);
 
     margin-bottom:10px;
+=======
+    font-size:22px;
+
+    color:var(--success);
+
+    margin-bottom:8px;
+>>>>>>> ad37152 (Your new commit message)
 
 }
 
 .empty-state h5{
 
+<<<<<<< HEAD
     margin-top:10px;
+=======
+    margin-top:8px;
+
+    font-size:11px;
+>>>>>>> ad37152 (Your new commit message)
 
     color:var(--muted);
 

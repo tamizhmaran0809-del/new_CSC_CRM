@@ -717,6 +717,7 @@ def attendance_history_page(request):
 def attendance_export(request):
 
     records = Attendance.objects.select_related(
+<<<<<<< HEAD
     'enrollment',
     'batch',
     'trainer'
@@ -724,6 +725,30 @@ def attendance_export(request):
 
     attendance_filter = AttendanceFilter(request.GET, queryset=records)
     qs = attendance_filter.qs
+=======
+        'enrollment',
+        'batch',
+        'trainer'
+    ).order_by('-attendance_date')
+
+    # If the user ticked specific rows in the table, export only those —
+    # otherwise fall back to whatever the filter form/GET params say.
+    selected_ids = request.GET.get("selected_ids", "")
+
+    if selected_ids:
+
+        id_list = [
+            int(i) for i in selected_ids.split(",")
+            if i.strip().isdigit()
+        ]
+
+        qs = records.filter(id__in=id_list)
+
+    else:
+
+        attendance_filter = AttendanceFilter(request.GET, queryset=records)
+        qs = attendance_filter.qs
+>>>>>>> ad37152 (Your new commit message)
 
     export_format = request.GET.get("format")
 
@@ -840,7 +865,10 @@ def attendance_export(request):
 
     return HttpResponse("Invalid format", status=400)
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> ad37152 (Your new commit message)
 def student_attendance_summary(request, student_id):
 
     records = Attendance.objects.filter(

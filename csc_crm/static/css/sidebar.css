@@ -5,7 +5,11 @@
     top:54px;
     left:0;
     width:250px;
+<<<<<<< HEAD
     height:calc(100vh - 54px);
+=======
+    height:calc(100vh - 54px);  
+>>>>>>> ad37152 (Your new commit message)
     background:#22186B;
     display:flex;
     flex-direction:column;

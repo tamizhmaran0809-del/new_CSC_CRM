@@ -13,12 +13,76 @@
 
 <div class="main-content">
 
+<<<<<<< HEAD
     <h2 class="page-title">Attendance History</h2>
 
+=======
+    <!-- ============ PAGE HEADER + STAT CARDS ============ -->
+    <div class="page-header-card">
+
+        <div class="page-header-left">
+            <div class="page-header-icon">
+                <i class="fa-regular fa-calendar-days"></i>
+            </div>
+            <div>
+                <h2 class="page-title">Attendance History</h2>
+                <p class="page-subtitle">View and manage attendance records</p>
+            </div>
+        </div>
+
+        <div class="stat-strip">
+
+            <div class="stat-chip">
+                <div class="stat-icon stat-icon-purple">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div>
+                    <p class="stat-label">Total Records</p>
+                    <h3 class="stat-value">{{ total_records|default:"0" }}</h3>
+                </div>
+            </div>
+
+            <div class="stat-chip">
+                <div class="stat-icon stat-icon-green">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <div>
+                    <p class="stat-label">Present</p>
+                    <h3 class="stat-value stat-value-green">{{ total_present|default:"0" }}</h3>
+                </div>
+            </div>
+
+            <div class="stat-chip">
+                <div class="stat-icon stat-icon-red">
+                    <i class="fa-solid fa-user-xmark"></i>
+                </div>
+                <div>
+                    <p class="stat-label">Absent</p>
+                    <h3 class="stat-value stat-value-red">{{ total_absent|default:"0" }}</h3>
+                </div>
+            </div>
+
+            <div class="stat-chip">
+                <div class="stat-icon stat-icon-amber">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <div>
+                    <p class="stat-label">Avg. Attendance</p>
+                    <h3 class="stat-value stat-value-amber">{{ avg_attendance|default:"0" }}%</h3>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ============ FILTER FORM ============ -->
+>>>>>>> ad37152 (Your new commit message)
     <form method="GET" class="filter-form" id="filterForm">
 
         <div class="filter-grid">
 
+<<<<<<< HEAD
             <input type="text" name="search" value="{{ request.GET.search }}" placeholder="Search by Name or ID"
                 class="form-control">
 
@@ -79,22 +143,92 @@
                 </option>
                 {% endfor %}
             </select>
+=======
+            <div class="field-group">
+                <label>Search Student</label>
+                <div class="input-icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" name="search" value="{{ request.GET.search }}"
+                        placeholder="Search by Name or ID..." class="form-control">
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label for="fromDate">From Date</label>
+                <div class="input-icon">
+                    <i class="fa-regular fa-calendar"></i>
+                    <input type="date" class="form-control" id="fromDate" name="from_date"
+                        value="{{ request.GET.from_date }}" placeholder="dd-mm-yyyy">
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label for="toDate">To Date</label>
+                <div class="input-icon">
+                    <i class="fa-regular fa-calendar"></i>
+                    <input type="date" class="form-control" id="toDate" name="to_date"
+                        value="{{ request.GET.to_date }}" placeholder="dd-mm-yyyy">
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label>Status</label>
+                <select name="status" class="form-select">
+                    <option value="">All Status</option>
+                    <option value="Present" {% if request.GET.status|stringformat:"s" == "Present" %}selected{% endif %}>Present</option>
+                    <option value="Absent" {% if request.GET.status|stringformat:"s" == "Absent" %}selected{% endif %}>Absent</option>
+                    <option value="Late" {% if request.GET.status|stringformat:"s" == "Late" %}selected{% endif %}>Late</option>
+                </select>
+            </div>
+
+            <div class="field-group">
+                <label>Batch</label>
+                <select name="batch" class="form-select">
+                    <option value="">All Batches</option>
+                    {% for batch in filter.form.batch.field.queryset %}
+                    <option value="{{ batch.id }}" {% if request.GET.batch == batch.id|stringformat:'s' %}selected{% endif %}>
+                        {{ batch.batch_name }} ({{ batch.course.course_name }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="field-group">
+                <label>Course</label>
+                <select name="course_name" class="form-select">
+                    <option value="">All Courses</option>
+                    {% for course in courses %}
+                    <option value="{{ course.course_name }}">{{ course.course_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+>>>>>>> ad37152 (Your new commit message)
 
         </div>
 
         <div class="filter-actions">
             <button type="button" class="clear-btn btn btn-outline-secondary" id="resetBtn">
+<<<<<<< HEAD
                 Reset
             </button>
 
             <!-- <button type="button" class="btn">
                 Apply Filter
             </button> -->
+=======
+                <i class="fa-solid fa-rotate-left"></i> Reset
+            </button>
+
+            <button type="submit" class="btn btn-search">
+                <i class="fa-solid fa-magnifying-glass"></i> Search
+            </button>
+>>>>>>> ad37152 (Your new commit message)
         </div>
 
     </form>
 
     <div>
+<<<<<<< HEAD
        <p id="search-error"></p>
     </div>
 
@@ -137,6 +271,43 @@
 
     </form>
 
+=======
+        <p id="search-error"></p>
+    </div>
+
+    <!-- ============ DOWNLOAD BAR ============ -->
+    <form method="GET"
+        action="{% url 'attendance_export' %}"
+        class="download-form"
+        onsubmit="return validateFormat()">
+
+        <input type="hidden" name="search" value="{{ request.GET.search }}">
+        <input type="hidden" name="from_date" value="{{ request.GET.from_date }}">
+        <input type="hidden" name="to_date" value="{{ request.GET.to_date }}">
+        <input type="hidden" name="status" value="{{ request.GET.status }}">
+        <input type="hidden" name="batch" value="{{ request.GET.batch }}">
+        <input type="hidden" name="course_name" value="{{ request.GET.course_name }}">
+        <input type="hidden" name="selected_ids" id="selectedIdsInput" value="">
+
+        <div class="format-box">
+            <select name="format" id="format">
+                <option value="">Select format</option>
+                <option value="excel">Excel</option>
+                <option value="pdf">PDF</option>
+            </select>
+            <p id="error-msg"></p>
+        </div>
+
+        <button type="submit" class="down">
+            <i class="fa-solid fa-download"></i> Download
+        </button>
+
+        <span id="selectedCountLabel" class="selected-count-label"></span>
+
+    </form>
+
+    <!-- ============ TABLE ============ -->
+>>>>>>> ad37152 (Your new commit message)
     <div class="report-card">
 
         <div class="table-responsive">
@@ -145,21 +316,35 @@
 
                 <thead>
                     <tr>
+<<<<<<< HEAD
+=======
+                        <th class="col-check"><input type="checkbox" id="selectAll"></th>
+>>>>>>> ad37152 (Your new commit message)
                         <th>Date</th>
                         <th>Student Name</th>
                         <th>Student ID</th>
                         <th>Course</th>
                         <th>Batch</th>
                         <th>Status</th>
+<<<<<<< HEAD
                         <!-- <th>Remarks</th> -->
                         <th>Marked By</th>
+=======
+                        <th>Marked By</th>
+                        <th class="col-actions"></th>
+>>>>>>> ad37152 (Your new commit message)
                     </tr>
                 </thead>
 
                 <tbody>
 
                     {% for record in records %}
+<<<<<<< HEAD
                         <tr class="attendance-row"
+=======
+                    <tr class="attendance-row"
+                        data-record-id="{{ record.id }}"
+>>>>>>> ad37152 (Your new commit message)
                         data-name="{{ record.enrollment.student.first_name|lower }} {{ record.enrollment.student.last_name|lower }}"
                         data-id="stu{{ record.enrollment.student.id }}"
                         data-course="{{ record.enrollment.course.course_name|lower }}"
@@ -167,12 +352,19 @@
                         data-status="{{ record.status|lower }}"
                         data-date="{{ record.attendance_date|date:'Y-m-d' }}">
 
+<<<<<<< HEAD
                         <td>{{ record.attendance_date }}</td>
+=======
+                        <td class="col-check"><input type="checkbox" class="row-check" value="{{ record.id }}"></td>
+
+                        <td>{{ record.attendance_date|date:"F j, Y" }}</td>
+>>>>>>> ad37152 (Your new commit message)
 
                         <td>
                             <div class="student-info">
 
                                 {% if record.enrollment.student.photo %}
+<<<<<<< HEAD
 
                                 <img src="{{ record.enrollment.student.photo.url }}" class="student-avatar-img"
                                     alt="Student">
@@ -183,12 +375,23 @@
                                     {{ record.enrollment.student.first_name|slice:":1" }}{{ record.enrollment.student.last_name|slice:":1" }}
                                 </div>
 
+=======
+                                <img src="{{ record.enrollment.student.photo.url }}" class="student-avatar-img" alt="Student">
+                                {% else %}
+                                <div class="student-avatar">
+                                    {{ record.enrollment.student.first_name|slice:":1" }}{{ record.enrollment.student.last_name|slice:":1" }}
+                                </div>
+>>>>>>> ad37152 (Your new commit message)
                                 {% endif %}
 
                                 <span>
                                     <a href="#" class="student-detail-btn" data-id="{{ record.enrollment.student.id }}">
+<<<<<<< HEAD
                                         {{ record.enrollment.student.first_name }}
                                         {{ record.enrollment.student.last_name }}
+=======
+                                        {{ record.enrollment.student.first_name }} {{ record.enrollment.student.last_name }}
+>>>>>>> ad37152 (Your new commit message)
                                     </a>
                                 </span>
 
@@ -202,6 +405,7 @@
                         <td>{{ record.batch.batch_name }}</td>
 
                         <td>
+<<<<<<< HEAD
 
                             {% if record.status == "Present" %}
                             <span class="badge-present">Present</span>
@@ -218,12 +422,45 @@
                         <!-- <td>{{ record.remarks|default:"-" }}</td> -->
                         <td>{{ record.trainer }}</td>
 
+=======
+                            {% if record.status == "Present" %}
+                            <span class="badge-present">Present</span>
+                            {% elif record.status == "Absent" %}
+                            <span class="badge-absent">Absent</span>
+                            {% else %}
+                            <span class="badge-late">Late</span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ record.trainer }}</td>
+
+                        <td class="col-actions">
+                            <div class="row-menu">
+                                <button type="button" class="row-menu-btn" data-id="{{ record.enrollment.student.id }}">
+                                    <i class="fa-solid fa-ellipsis-vertical"></i>
+                                </button>
+                                <div class="row-menu-dropdown">
+                                    <a href="#" class="row-menu-item row-view-btn" data-id="{{ record.enrollment.student.id }}">
+                                        <i class="fa-regular fa-eye"></i> View
+                                    </a>
+                                    <a href="#" class="row-menu-item row-edit-btn" data-id="{{ record.enrollment.student.id }}">
+                                        <i class="fa-regular fa-pen-to-square"></i> Edit
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+
+>>>>>>> ad37152 (Your new commit message)
                     </tr>
 
                     {% empty %}
 
                     <tr>
+<<<<<<< HEAD
                         <td colspan="5" class="empty-row">
+=======
+                        <td colspan="9" class="empty-row">
+>>>>>>> ad37152 (Your new commit message)
                             No attendance records found
                         </td>
                     </tr>
@@ -234,8 +471,12 @@
 
             </table>
 
+<<<<<<< HEAD
             <!-- NEW MODAL START -->
 
+=======
+            <!-- ============ STUDENT SUMMARY MODAL ============ -->
+>>>>>>> ad37152 (Your new commit message)
             <div id="attendanceModal" class="modal">
 
                 <div class="modal-content">
@@ -246,9 +487,13 @@
 
                         <img id="studentPhoto" class="student-photo-modal" style="display:none;">
 
+<<<<<<< HEAD
                         <div class="student-avatar-modal" id="studentAvatar">
                             SN
                         </div>
+=======
+                        <div class="student-avatar-modal" id="studentAvatar">SN</div>
+>>>>>>> ad37152 (Your new commit message)
 
                         <div>
                             <h3 id="studentName"></h3>
@@ -258,21 +503,31 @@
                     </div>
 
                     <div class="stats">
+<<<<<<< HEAD
 
+=======
+>>>>>>> ad37152 (Your new commit message)
                         <div>
                             <h2 id="presentCount">0</h2>
                             <p>Present</p>
                         </div>
+<<<<<<< HEAD
 
+=======
+>>>>>>> ad37152 (Your new commit message)
                         <div>
                             <h2 id="absentCount">0</h2>
                             <p>Absent</p>
                         </div>
+<<<<<<< HEAD
 
+=======
+>>>>>>> ad37152 (Your new commit message)
                         <div>
                             <h2 id="lateCount">0</h2>
                             <p>Late</p>
                         </div>
+<<<<<<< HEAD
 
                     </div>
 
@@ -280,6 +535,11 @@
                         Attendance Percentage :
                         <span id="attendancePercent">0</span>%
                     </h4>
+=======
+                    </div>
+
+                    <h4>Attendance Percentage : <span id="attendancePercent">0</span>%</h4>
+>>>>>>> ad37152 (Your new commit message)
 
                     <hr>
 
@@ -291,18 +551,50 @@
 
             </div>
 
+<<<<<<< HEAD
             <!-- NEW MODAL END -->
 
         </div> <!-- table-responsive -->
+=======
+        </div>
+
+        <div class="table-footer">
+            <p class="footer-count">
+                Showing {{ records|length }} of {{ total_records|default:records|length }} records
+            </p>
+
+            <div class="pagination-box">
+                <button class="page-btn" id="pagePrev">&laquo;</button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <span class="page-dots">&hellip;</span>
+                <button class="page-btn" id="pageNext">&raquo;</button>
+
+                <select class="page-size-select">
+                    <option>10 per page</option>
+                    <option>25 per page</option>
+                    <option>50 per page</option>
+                </select>
+            </div>
+        </div>
+>>>>>>> ad37152 (Your new commit message)
 
     </div>
 
 </div>
 
+<<<<<<< HEAD
 </div>
 
 {% endblock %}
 
 {% block extra_js %}
     <script src="{% static 'js/attendance_js/attendance_history.js' %}"></script>
+=======
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/attendance_js/attendance_history.js' %}"></script>
+>>>>>>> ad37152 (Your new commit message)
 {% endblock %}

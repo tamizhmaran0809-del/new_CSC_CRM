@@ -14,6 +14,13 @@ function validateFormat() {
 
     error.innerText = "";
 
+<<<<<<< HEAD
+=======
+    // Make sure the latest checkbox selection is on the form right
+    // before it submits (covers rows hidden by client-side filters too).
+    syncSelectedIds();
+
+>>>>>>> ad37152 (Your new commit message)
     setTimeout(() => {
         format.value = "";
     }, 100);
@@ -22,6 +29,128 @@ function validateFormat() {
 }
 
 
+<<<<<<< HEAD
+=======
+/* ============ SELECTED ROWS -> DOWNLOAD FORM ============ */
+
+function syncSelectedIds() {
+
+    const selectedIdsInput = document.getElementById("selectedIdsInput");
+    const label = document.getElementById("selectedCountLabel");
+
+    if (!selectedIdsInput) return;
+
+    // Only rows that are checked AND currently visible (not filtered out)
+    // count as "selected" for the download.
+    const checkedBoxes = Array.from(
+        document.querySelectorAll(".row-check:checked")
+    ).filter(cb => cb.closest(".attendance-row").style.display !== "none");
+
+    const ids = checkedBoxes.map(cb => cb.value);
+
+    selectedIdsInput.value = ids.join(",");
+
+    if (label) {
+        label.innerText = ids.length
+            ? `${ids.length} row${ids.length > 1 ? "s" : ""} selected`
+            : "";
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll(".row-check").forEach(cb => {
+        cb.addEventListener("change", syncSelectedIds);
+    });
+
+    const selectAll = document.getElementById("selectAll");
+
+    if (selectAll) {
+        selectAll.addEventListener("change", syncSelectedIds);
+    }
+
+});
+
+
+/* ============ STUDENT SUMMARY MODAL ============ */
+
+function openStudentSummary(studentId) {
+
+    const modal = document.getElementById("attendanceModal");
+
+    fetch(`/api/student-attendance-summary/${studentId}/`)
+        .then(res => res.json())
+        .then(data => {
+
+            document.getElementById("studentName").innerText =
+                data.student_name;
+
+            const photo = document.getElementById("studentPhoto");
+            const avatar = document.getElementById("studentAvatar");
+
+            if (data.photo_url) {
+
+                photo.src = data.photo_url;
+                photo.style.display = "block";
+
+                avatar.style.display = "none";
+            }
+            else {
+
+                photo.style.display = "none";
+                avatar.style.display = "flex";
+
+                const names = data.student_name.trim().split(" ");
+
+                let initials = "";
+
+                if (names.length >= 2) {
+                    initials = names[0][0] + names[names.length - 1][0];
+                }
+                else {
+                    initials = names[0][0];
+                }
+
+                avatar.innerText = initials.toUpperCase();
+            }
+
+            document.getElementById("studentInfo").innerText =
+                data.course + " • " + data.batch + "(" + data.timing + ")";
+
+            document.getElementById("presentCount").innerText =
+                data.present;
+
+            document.getElementById("absentCount").innerText =
+                data.absent;
+
+            document.getElementById("lateCount").innerText =
+                data.late;
+
+            document.getElementById("attendancePercent").innerText =
+                data.percentage;
+
+            let timeline = document.getElementById("timeline");
+            timeline.innerHTML = "";
+
+            data.timeline.forEach(item => {
+
+                timeline.innerHTML += `
+                <div class="timeline-item">
+                    <strong>${item.date}</strong> -
+                    ${item.status}
+                </div>
+            `;
+            });
+
+            modal.style.display = "flex";
+
+        })
+        .catch(err => {
+            console.error(err);
+            alert("Error loading attendance data");
+        });
+}
+>>>>>>> ad37152 (Your new commit message)
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -32,6 +161,7 @@ document.addEventListener("DOMContentLoaded", function () {
         modal.style.display = "none";
     }
 
+<<<<<<< HEAD
     window.onclick = function (event) {
         if (event.target == modal) {
             modal.style.display = "none";
@@ -42,10 +172,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
         btn.addEventListener("click", function (e) {
             console.log("CLICK WORKING");
+=======
+    window.addEventListener("click", function (event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    });
+
+    // Name link still opens the summary modal
+    document.querySelectorAll(".student-detail-btn").forEach(btn => {
+
+        btn.addEventListener("click", function (e) {
+>>>>>>> ad37152 (Your new commit message)
 
             e.preventDefault();
 
             let studentId = this.dataset.id;
+<<<<<<< HEAD
             console.log("Student ID =", studentId);
 
             fetch(`/api/student-attendance-summary/${studentId}/`)
@@ -119,6 +262,10 @@ document.addEventListener("DOMContentLoaded", function () {
                     console.error(err);
                     alert("Error loading attendance data");
                 });
+=======
+
+            openStudentSummary(studentId);
+>>>>>>> ad37152 (Your new commit message)
 
         });
 
@@ -126,6 +273,87 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
+<<<<<<< HEAD
+=======
+
+/* ============ ROW 3-DOT ACTION MENU ============ */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Toggle a row's dropdown, closing any other open ones first
+    document.querySelectorAll(".row-menu-btn").forEach(btn => {
+
+        btn.addEventListener("click", function (e) {
+
+            e.preventDefault();
+            e.stopPropagation();
+
+            const menu = this.closest(".row-menu");
+            const wasOpen = menu.classList.contains("open");
+
+            document.querySelectorAll(".row-menu.open").forEach(m => {
+                m.classList.remove("open");
+            });
+
+            if (!wasOpen) {
+                menu.classList.add("open");
+            }
+
+        });
+
+    });
+
+    // "View" -> reuse the student summary modal
+    document.querySelectorAll(".row-view-btn").forEach(btn => {
+
+        btn.addEventListener("click", function (e) {
+
+            e.preventDefault();
+
+            const studentId = this.dataset.id;
+
+            document.querySelectorAll(".row-menu.open").forEach(m => {
+                m.classList.remove("open");
+            });
+
+            openStudentSummary(studentId);
+
+        });
+
+    });
+
+    // "Edit" -> hook up to your edit route/modal here
+    document.querySelectorAll(".row-edit-btn").forEach(btn => {
+
+        btn.addEventListener("click", function (e) {
+
+            e.preventDefault();
+
+            const studentId = this.dataset.id;
+
+            document.querySelectorAll(".row-menu.open").forEach(m => {
+                m.classList.remove("open");
+            });
+
+            window.location.href = `/attendance/edit/${studentId}/`;
+
+        });
+
+    });
+
+    // Close any open dropdown when clicking outside of it
+    document.addEventListener("click", function () {
+        document.querySelectorAll(".row-menu.open").forEach(m => {
+            m.classList.remove("open");
+        });
+    });
+
+});
+
+
+/* ============ AVATAR COLORS ============ */
+
+>>>>>>> ad37152 (Your new commit message)
 function getAvatarColor(index) {
 
     const colors = [
@@ -151,12 +379,21 @@ function applyAvatarColors() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
+<<<<<<< HEAD
 
     applyAvatarColors();
 
 
 });
 
+=======
+    applyAvatarColors();
+});
+
+
+/* ============ DATE FIELDS ============ */
+
+>>>>>>> ad37152 (Your new commit message)
 document.addEventListener("DOMContentLoaded", function () {
 
     const today = new Date().toISOString().split('T')[0];
@@ -164,6 +401,7 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll('input[type="date"], input[type="time"]')
         .forEach(input => {
 
+<<<<<<< HEAD
             // Open picker
             input.addEventListener("click", function () {
 
@@ -171,6 +409,12 @@ document.addEventListener("DOMContentLoaded", function () {
                     this.showPicker();
                 }
 
+=======
+            input.addEventListener("click", function () {
+                if (this.showPicker) {
+                    this.showPicker();
+                }
+>>>>>>> ad37152 (Your new commit message)
             });
 
         });
@@ -179,7 +423,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const toDate = document.querySelector('input[name="to_date"]');
     const error = document.getElementById("date-error");
 
+<<<<<<< HEAD
     // Prevent future date selection
+=======
+>>>>>>> ad37152 (Your new commit message)
     fromDate.max = today;
     toDate.max = today;
 
@@ -189,6 +436,7 @@ document.addEventListener("DOMContentLoaded", function () {
             (fromDate.value && fromDate.value > today) ||
             (toDate.value && toDate.value > today)
         ) {
+<<<<<<< HEAD
 
             error.innerText = "Future dates are not allowed";
 
@@ -196,6 +444,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
             error.innerText = "";
 
+=======
+            if (error) error.innerText = "Future dates are not allowed";
+        } else {
+            if (error) error.innerText = "";
+>>>>>>> ad37152 (Your new commit message)
         }
 
     }
@@ -208,40 +461,79 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
+<<<<<<< HEAD
 // RESET
 document.getElementById("resetBtn").addEventListener("click", function () {
 
     // Clear inputs
+=======
+
+/* ============ RESET ============ */
+
+document.getElementById("resetBtn").addEventListener("click", function () {
+
+>>>>>>> ad37152 (Your new commit message)
     document.querySelectorAll("#filterForm input").forEach(input => {
         input.value = "";
     });
 
+<<<<<<< HEAD
     // Reset selects
+=======
+>>>>>>> ad37152 (Your new commit message)
     document.querySelectorAll("#filterForm select").forEach(select => {
         select.selectedIndex = 0;
     });
 
+<<<<<<< HEAD
     // Clear error
     document.getElementById("search-error").innerText = "";
 
     // Clear hidden download inputs
+=======
+    document.getElementById("search-error").innerText = "";
+
+>>>>>>> ad37152 (Your new commit message)
     document.querySelectorAll('.download-form input[type="hidden"]')
         .forEach(input => {
             input.value = "";
         });
 
+<<<<<<< HEAD
     // Show all rows again
+=======
+>>>>>>> ad37152 (Your new commit message)
     document.querySelectorAll(".attendance-row")
         .forEach(row => {
             row.style.display = "";
         });
 
+<<<<<<< HEAD
 });
 
+=======
+    document.querySelectorAll(".row-check").forEach(cb => {
+        cb.checked = false;
+    });
+
+    if (selectAllCheckbox()) selectAllCheckbox().checked = false;
+
+    syncSelectedIds();
+
+});
+
+function selectAllCheckbox() {
+    return document.getElementById("selectAll");
+}
+
+
+/* ============ CLIENT-SIDE FILTERS ============ */
+>>>>>>> ad37152 (Your new commit message)
 
 function applyFilters() {
 
     const search =
+<<<<<<< HEAD
         document.querySelector(
             'input[name="search"]'
         ).value.toLowerCase();
@@ -272,6 +564,24 @@ function applyFilters() {
         ).value.toLowerCase();
 
     // 👇 INGA PASTE PANNU
+=======
+        document.querySelector('input[name="search"]').value.toLowerCase();
+
+    const fromDate =
+        document.querySelector('input[name="from_date"]').value;
+
+    const toDate =
+        document.querySelector('input[name="to_date"]').value;
+
+    const status =
+        document.querySelector('select[name="status"]').value.toLowerCase();
+
+    const batch =
+        document.querySelector('select[name="batch"]').value;
+
+    const course =
+        document.querySelector('select[name="course_name"]').value.toLowerCase();
+>>>>>>> ad37152 (Your new commit message)
 
     document.querySelector('.download-form input[name="search"]').value =
         document.querySelector('input[name="search"]').value;
@@ -291,7 +601,10 @@ function applyFilters() {
     document.querySelector('.download-form input[name="course_name"]').value =
         document.querySelector('select[name="course_name"]').value;
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> ad37152 (Your new commit message)
     document
         .querySelectorAll(".attendance-row")
         .forEach(row => {
@@ -333,6 +646,11 @@ function applyFilters() {
                 show ? "" : "none";
 
         });
+<<<<<<< HEAD
+=======
+
+    syncSelectedIds();
+>>>>>>> ad37152 (Your new commit message)
 }
 
 document.addEventListener(
@@ -340,6 +658,7 @@ document.addEventListener(
     function () {
 
         document
+<<<<<<< HEAD
             .querySelectorAll(
                 '#filterForm input, #filterForm select'
             )
@@ -354,8 +673,39 @@ document.addEventListener(
                     "change",
                     applyFilters
                 );
+=======
+            .querySelectorAll('#filterForm input, #filterForm select')
+            .forEach(el => {
+
+                el.addEventListener("keyup", applyFilters);
+                el.addEventListener("change", applyFilters);
+>>>>>>> ad37152 (Your new commit message)
 
             });
 
     }
 );
+<<<<<<< HEAD
+=======
+
+
+/* ============ SELECT ALL CHECKBOX ============ */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const selectAll = document.getElementById("selectAll");
+
+    if (selectAll) {
+
+        selectAll.addEventListener("change", function () {
+
+            document.querySelectorAll(".row-check").forEach(cb => {
+                cb.checked = selectAll.checked;
+            });
+
+        });
+
+    }
+
+});
+>>>>>>> ad37152 (Your new commit message)
