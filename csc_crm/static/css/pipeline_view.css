@@ -176,9 +176,10 @@ body {
 
 .funnel-container {
     display: flex;
+    justify-content: space-between;
     gap: 28px;
     overflow-x: auto;
-    padding-bottom: 4px;
+    padding: 0px 20px 4px 20px;
 }
 
 .funnel-item {
@@ -187,7 +188,7 @@ body {
     flex-direction: column;
     gap: 6px;
     border-right: 1px solid rgb(229, 229, 229);
-    padding-right: 20px;
+    padding-right: 50px;
 }
 
 .funnel-top {
@@ -197,13 +198,13 @@ body {
 }
 
 .funnel-icon {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 10px;
+    font-size: 12px;
     flex-shrink: 0;
 }
 
@@ -239,7 +240,7 @@ body {
 
 .funnel-status {
     font-weight: 700;
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text);
 }
 
@@ -250,14 +251,14 @@ body {
 }
 
 .funnel-count {
-    font-size: 17px;
+    font-size: 19px;
     font-weight: 800;
     color: var(--primary);
 }
 
 .funnel-percentage {
     margin-left: auto;
-    font-size: 11px;
+    font-size: 13px;
     color: var(--muted);
 }
 
@@ -299,19 +300,19 @@ body {
 
 .funnel-total {
     margin-top: 14px;
-    font-size: 12px;
+    font-size: 14px;
     color: var(--text);
 }
 
 .funnel-total strong {
     color: var(--primary);
-    background-color: rgb(243, 249, 254);
-    padding: 5px 12px;
-    border-radius: 5px;
+    background-color: rgb(248, 251, 253);
+    padding: 6px 13px;
+    border-radius: 15px;
 }
 
-
 /* KANBAN */
+
 .pipeline-board {
     display: flex;
     flex-direction: column;
@@ -344,7 +345,6 @@ body {
     flex-direction: column;
     width: 300px;
     min-width: 0;
-    max-height: 400px;
     background: var(--white);
     border-radius: 10px;
     box-shadow: var(--shadow);
@@ -402,12 +402,18 @@ body {
     flex-direction: column;
     gap: 8px;
     padding: 5px;
+    max-height: 520px;
     overflow-y: auto;
+    position: relative;
+
+    scrollbar-width: none; 
+    -ms-overflow-style: none; 
+    
 }
 
 .lead-card {
     margin: 3px 0;
-    padding: 5px;
+    padding: 15px;
     background: var(--light);
     border-left: 3px solid var(--primary);
     border-radius: 8px;
@@ -416,8 +422,36 @@ body {
     transition-duration: 3ms;
 }
 
+.lead-card.card-hidden {
+    display: none;
+}
+
 .lead-card:hover {
     transform: translateY(-2px);
+}
+
+.kanban-column:nth-child(1) .lead-card {
+    border-left-color: var(--new-color);
+}
+
+.kanban-column:nth-child(2) .lead-card {
+    border-left-color: var(--contacted-color);
+}
+
+.kanban-column:nth-child(3) .lead-card {
+    border-left-color: var(--interested-color);
+}
+
+.kanban-column:nth-child(4) .lead-card {
+    border-left-color: var(--demo-color);
+}
+
+.kanban-column:nth-child(5) .lead-card {
+    border-left-color: var(--enrolled-color);
+}
+
+.kanban-column:nth-child(6) .lead-card {
+    border-left-color: var(--lost-color);
 }
 
 .card-header {
@@ -484,6 +518,52 @@ body {
     text-align: center;
     font-size: 11px;
     color: var(--muted);
+}
+
+
+
+.column-cards::-webkit-scrollbar {
+    display: none; 
+}
+
+.kanban-column {
+    position: relative;
+}
+
+.scroll-nav-btn {
+    position: absolute;
+    right: 6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 11px;
+    color: #4a5568;
+    z-index: 5;
+    transition: all 0.15s ease;
+}
+
+.scroll-nav-btn:hover {
+    background: #4a5568;
+    color: #fff;
+}
+
+.scroll-up-btn {
+    top: 48px;
+}
+
+.scroll-down-btn {
+    bottom: 8px;
+}
+
+.scroll-nav-btn.hidden {
+    display: none;
 }
 
 .add-lead-link {

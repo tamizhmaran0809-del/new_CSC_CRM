@@ -41,6 +41,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (newData) {
                 pipelineData.innerHTML = newData.innerHTML;
                 updateExportUrl();
+                initSeeMoreButtons();
             }
 
             history.replaceState(null, "", "?" + params.toString());
@@ -96,8 +97,8 @@ document.addEventListener("click", function (e) {
 
         history.replaceState(null, "", link.href);
 
-        
         bindPageSizeSelect();
+        initSeeMoreButtons();
     });
 });
 
@@ -110,7 +111,7 @@ function bindPageSizeSelect() {
         const pageSize = this.value;
         const url = new URL(window.location.href);
         url.searchParams.set("page_size", pageSize);
-        url.searchParams.set("page", "1"); 
+        url.searchParams.set("page", "1");
 
         fetch(url.toString(), {
             headers: { "X-Requested-With": "XMLHttpRequest" }
@@ -125,11 +126,45 @@ function bindPageSizeSelect() {
 
             history.replaceState(null, "", url.toString());
 
-            
             bindPageSizeSelect();
+            initSeeMoreButtons();
         });
     });
 }
 
-
 document.addEventListener("DOMContentLoaded", bindPageSizeSelect);
+
+
+// See More button logic for kanban columns
+function initColumnScrollButtons() {
+    document.querySelectorAll(".kanban-column").forEach(function (column) {
+        const cardsBox = column.querySelector(".column-cards");
+        const upBtn = column.querySelector(".scroll-up-btn");
+        const downBtn = column.querySelector(".scroll-down-btn");
+        if (!cardsBox || !upBtn || !downBtn) return;
+
+        const scrollStep = 120;
+
+        upBtn.addEventListener("click", function () {
+            cardsBox.scrollBy({ top: -scrollStep, behavior: "smooth" });
+        });
+
+        downBtn.addEventListener("click", function () {
+            cardsBox.scrollBy({ top: scrollStep, behavior: "smooth" });
+        });
+
+        function toggleButtons() {
+            const atTop = cardsBox.scrollTop <= 0;
+            const atBottom = cardsBox.scrollTop + cardsBox.clientHeight >= cardsBox.scrollHeight - 1;
+            const scrollable = cardsBox.scrollHeight > cardsBox.clientHeight;
+
+            upBtn.classList.toggle("hidden", !scrollable || atTop);
+            downBtn.classList.toggle("hidden", !scrollable || atBottom);
+        }
+
+        cardsBox.addEventListener("scroll", toggleButtons);
+        toggleButtons();
+    });
+}
+
+document.addEventListener("DOMContentLoaded", initColumnScrollButtons);

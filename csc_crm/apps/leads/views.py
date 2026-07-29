@@ -95,6 +95,36 @@ def lead_capture_details(request, id):
     }
     return render(request, 'leads/lead_details.html', context)
 
+
+
+def lead_capture_download_pdf(request, id):
+    lead = get_object_or_404(LeadCapture, id=id)
+
+    response = HttpResponse(content_type='text/csv')
+    response['Content-Disposition'] = f'attachment; filename="lead_{lead.lead_id}.csv"'
+
+    writer = csv.writer(response)
+
+    writer.writerow([
+        'Lead ID', 'Name', 'Phone Number', 'Email Address',
+        'Course Interested', 'Enquiry Date', 'Next Follow-Up',
+        'Lead Status', 'Lead Source'
+    ])
+
+    writer.writerow([
+        lead.lead_id,
+        lead.lead_name,
+        lead.phone_no,
+        lead.email,
+        lead.course_interested,
+        lead.enquiry_date.strftime('%Y-%m-%d') if lead.enquiry_date else '',
+        lead.next_followup_date.strftime('%Y-%m-%d') if lead.next_followup_date else '',
+        lead.initial_status,
+        lead.lead_source,
+    ])
+
+    return response
+
 #Create Leads
 @require_http_methods(["GET", "POST"])
 def lead_capture_create(request):
@@ -133,6 +163,7 @@ def lead_capture_create(request):
     }
 
     return render(request, 'leads/lead_list.html', context)
+
 
 # Update leads
 @require_http_methods(['GET','POST'])

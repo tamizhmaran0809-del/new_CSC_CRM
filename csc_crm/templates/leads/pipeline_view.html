@@ -81,225 +81,235 @@
             </section>
 
             
+<!-- Pipeline Kanban Board -->
+<section class="pipeline-board">
+    <h3 class="board-title">Pipeline Stages</h3>
 
-            <!-- Pipeline Kanban Board -->
-            <section class="pipeline-board">
-                <h3 class="board-title">Pipeline Stages</h3>
+    <div class="pipeline-wrapper">
 
-                <div class="pipeline-wrapper">
-                    
+        <div class="kanban-container" id="kanbanContainer">
 
-                    <div class="kanban-container" id="kanbanContainer">
-
-                        <!-- New Stage -->
-                        <div class="kanban-column">
-                            <div class="column-header new">
-                                <h4 class="column-title">New</h4>
-                                <span class="column-count">
-                                    {% if leads_by_status.New %}{{ leads_by_status.New|length }}{% else %}0{% endif %}
-                                </span>
-                            </div>
-                            <div class="column-cards">
-                                {% if leads_by_status.New %}
-                                    {% for lead in leads_by_status.New %}
-                                        <div class="lead-card">
-                                            <div class="card-header">
-                                                <h5 class="card-title">{{ lead.lead_name }}</h5>
-                                                <span class="card-id">{{ lead.lead_id }}</span>
-                                            </div>
-                                            <div class="card-body">
-                                                <p class="card-course">{{ lead.course_of_interest }}</p>
-                                                <p class="card-assigned">{{ lead.assigned_to|default:"Unassigned" }}</p>
-                                                <p class="card-contact">{{ lead.phone_no }}</p>
-                                            </div>
-                                            <div class="card-footer">
-                                                <span class="card-date">{{ lead.created_at|date:"d M" }}</span>
-                                                <a href="{% url 'leads:lead_capture_details' lead.id %}" class="card-link">→</a>
-                                            </div>
-                                        </div>
-                                    {% endfor %}
-                                {% else %}
-                                    <div class="empty-column">No leads</div>
-                                {% endif %}
-                                <a href="{% url 'leads:lead_capture_create' %}" class="add-lead-link">+ Add Lead</a>
-                            </div>
-                        </div>
-
-                        <!-- Contacted Stage -->
-                        <div class="kanban-column">
-                            <div class="column-header contacted">
-                                <h4 class="column-title">Contacted</h4>
-                                <span class="column-count">
-                                    {% if leads_by_status.Contacted %}{{ leads_by_status.Contacted|length }}{% else %}0{% endif %}
-                                </span>
-                            </div>
-                            <div class="column-cards">
-                                {% if leads_by_status.Contacted %}
-                                    {% for lead in leads_by_status.Contacted %}
-                                        <div class="lead-card">
-                                            <div class="card-header">
-                                                <h5 class="card-title">{{ lead.lead_name }}</h5>
-                                                <span class="card-id">{{ lead.lead_id }}</span>
-                                            </div>
-                                            <div class="card-body">
-                                                <p class="card-course">{{ lead.course_of_interest }}</p>
-                                                <p class="card-assigned">{{ lead.assigned_to|default:"Unassigned" }}</p>
-                                                <p class="card-contact">{{ lead.phone_no }}</p>
-                                            </div>
-                                            <div class="card-footer">
-                                                <span class="card-date">{{ lead.created_at|date:"d M" }}</span>
-                                                <a href="{% url 'leads:lead_capture_details' lead.id %}" class="card-link">→</a>
-                                            </div>
-                                        </div>
-                                    {% endfor %}
-                                {% else %}
-                                    <div class="empty-column">No leads</div>
-                                {% endif %}
-                                <a href="{% url 'leads:lead_capture_create' %}" class="add-lead-link">+ Add Lead</a>
-                            </div>
-                        </div>
-
-                        <!-- Interested Stage -->
-                        <div class="kanban-column">
-                            <div class="column-header interested">
-                                <h4 class="column-title">Interested</h4>
-                                <span class="column-count">
-                                    {% if leads_by_status.Interested %}{{ leads_by_status.Interested|length }}{% else %}0{% endif %}
-                                </span>
-                            </div>
-                            <div class="column-cards">
-                                {% if leads_by_status.Interested %}
-                                    {% for lead in leads_by_status.Interested %}
-                                        <div class="lead-card">
-                                            <div class="card-header">
-                                                <h5 class="card-title">{{ lead.lead_name }}</h5>
-                                                <span class="card-id">{{ lead.lead_id }}</span>
-                                            </div>
-                                            <div class="card-body">
-                                                <p class="card-course">{{ lead.course_of_interest }}</p>
-                                                <p class="card-assigned">{{ lead.assigned_to|default:"Unassigned" }}</p>
-                                                <p class="card-contact">{{ lead.phone_no }}</p>
-                                            </div>
-                                            <div class="card-footer">
-                                                <span class="card-date">{{ lead.created_at|date:"d M" }}</span>
-                                                <a href="{% url 'leads:lead_capture_details' lead.id %}" class="card-link">→</a>
-                                            </div>
-                                        </div>
-                                    {% endfor %}
-                                {% else %}
-                                    <div class="empty-column">No leads</div>
-                                {% endif %}
-                                <a href="{% url 'leads:lead_capture_create' %}" class="add-lead-link">+ Add Lead</a>
-                            </div>
-                        </div>
-
-                        <!-- Demo Scheduled Stage -->
-                        <div class="kanban-column">
-                            <div class="column-header demo-scheduled">
-                                <h4 class="column-title">Demo Scheduled</h4>
-                                <span class="column-count">
-                                    {% if leads_by_status.Demo_Scheduled %}{{ leads_by_status.Demo_Scheduled|length }}{% else %}0{% endif %}
-                                </span>
-                            </div>
-                            <div class="column-cards">
-                                {% if leads_by_status.Demo_Scheduled %}
-                                    {% for lead in leads_by_status.Demo_Scheduled %}
-                                        <div class="lead-card">
-                                            <div class="card-header">
-                                                <h5 class="card-title">{{ lead.lead_name }}</h5>
-                                                <span class="card-id">{{ lead.lead_id }}</span>
-                                            </div>
-                                            <div class="card-body">
-                                                <p class="card-course">{{ lead.course_of_interest }}</p>
-                                                <p class="card-assigned">{{ lead.assigned_to|default:"Unassigned" }}</p>
-                                                <p class="card-contact">{{ lead.phone_no }}</p>
-                                            </div>
-                                            <div class="card-footer">
-                                                <span class="card-date">{{ lead.created_at|date:"d M" }}</span>
-                                                <a href="{% url 'leads:lead_capture_details' lead.id %}" class="card-link">→</a>
-                                            </div>
-                                        </div>
-                                    {% endfor %}
-                                {% else %}
-                                    <div class="empty-column">No leads</div>
-                                {% endif %}
-                                <a href="{% url 'leads:lead_capture_create' %}" class="add-lead-link">+ Add Lead</a>
-                            </div>
-                        </div>
-
-                        <!-- Enrolled Stage -->
-                        <div class="kanban-column">
-                            <div class="column-header enrolled">
-                                <h4 class="column-title">Enrolled</h4>
-                                <span class="column-count">
-                                    {% if leads_by_status.Enrolled %}{{ leads_by_status.Enrolled|length }}{% else %}0{% endif %}
-                                </span>
-                            </div>
-                            <div class="column-cards">
-                                {% if leads_by_status.Enrolled %}
-                                    {% for lead in leads_by_status.Enrolled %}
-                                        <div class="lead-card card-success">
-                                            <div class="card-header">
-                                                <h5 class="card-title">{{ lead.lead_name }}</h5>
-                                                <span class="card-id">{{ lead.lead_id }}</span>
-                                            </div>
-                                            <div class="card-body">
-                                                <p class="card-course">{{ lead.course_of_interest }}</p>
-                                                <p class="card-assigned">{{ lead.assigned_to|default:"Unassigned" }}</p>
-                                                <p class="card-contact">{{ lead.phone_no }}</p>
-                                            </div>
-                                            <div class="card-footer">
-                                                <span class="card-date">{{ lead.created_at|date:"d M" }}</span>
-                                                <a href="{% url 'leads:lead_capture_details' lead.id %}" class="card-link">→</a>
-                                            </div>
-                                        </div>
-                                    {% endfor %}
-                                {% else %}
-                                    <div class="empty-column">No leads</div>
-                                {% endif %}
-                                <a href="{% url 'leads:lead_capture_create' %}" class="add-lead-link">+ Add Lead</a>
-                            </div>
-                        </div>
-
-                        <!-- Lost Stage -->
-                        <div class="kanban-column">
-                            <div class="column-header lost">
-                                <h4 class="column-title">Lost</h4>
-                                <span class="column-count">
-                                    {% if leads_by_status.Lost %}{{ leads_by_status.Lost|length }}{% else %}0{% endif %}
-                                </span>
-                            </div>
-                            <div class="column-cards">
-                                {% if leads_by_status.Lost %}
-                                    {% for lead in leads_by_status.Lost %}
-                                        <div class="lead-card card-lost">
-                                            <div class="card-header">
-                                                <h5 class="card-title">{{ lead.lead_name }}</h5>
-                                                <span class="card-id">{{ lead.lead_id }}</span>
-                                            </div>
-                                            <div class="card-body">
-                                                <p class="card-course">{{ lead.course_of_interest }}</p>
-                                                <p class="card-assigned">{{ lead.assigned_to|default:"Unassigned" }}</p>
-                                                <p class="card-contact">{{ lead.phone_no }}</p>
-                                            </div>
-                                            <div class="card-footer">
-                                                <span class="card-date">{{ lead.created_at|date:"d M" }}</span>
-                                                <a href="{% url 'leads:lead_capture_details' lead.id %}" class="card-link">→</a>
-                                            </div>
-                                        </div>
-                                    {% endfor %}
-                                {% else %}
-                                    <div class="empty-column">No leads</div>
-                                {% endif %}
-                                <a href="{% url 'leads:lead_capture_create' %}" class="add-lead-link">+ Add Lead</a>
-                            </div>
-                        </div>
-
-                    </div>
-
+            <!-- New Stage -->
+            <div class="kanban-column">
+                <div class="column-header new">
+                    <h4 class="column-title">New</h4>
+                    <span class="column-count">
+                        {% if leads_by_status.New %}{{ leads_by_status.New|length }}{% else %}0{% endif %}
+                    </span>
+                     
                 </div>
-            </section>
+                <div class="column-cards">
+                    {% if leads_by_status.New %}
+                        {% for lead in leads_by_status.New %}
+                            <div class="lead-card">
+                                <div class="card-header">
+                                    <h5 class="card-title">{{ lead.lead_name }}</h5>
+                                    <span class="card-id">{{ lead.lead_id }}</span>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-course">{{ lead.course_of_interest }}</p>
+                                    <p class="card-assigned">{{ lead.assigned_to|default:"Unassigned" }}</p>
+                                </div>
+                                <div class="card-footer">
+                                    <span class="card-date">{{ lead.created_at|date:"d M" }}</span>
+                                    <a href="{% url 'leads:lead_capture_details' lead.id %}" class="card-link">→</a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-column">No leads</div>
+                    {% endif %}
 
+                    <button type="button" class="scroll-nav-btn scroll-up-btn">▲</button>
+                    <button type="button" class="scroll-nav-btn scroll-down-btn">▼</button>
+                    
+                    <a href="{% url 'leads:lead_capture_create' %}" class="add-lead-link">+ Add Lead</a>
+                </div>
+            </div>
+
+            <!-- Contacted Stage -->
+            <div class="kanban-column">
+                <div class="column-header contacted">
+                    <h4 class="column-title">Contacted</h4>
+                    <span class="column-count">
+                        {% if leads_by_status.Contacted %}{{ leads_by_status.Contacted|length }}{% else %}0{% endif %}
+                    </span>
+                </div>
+                <div class="column-cards">
+                    {% if leads_by_status.Contacted %}
+                        {% for lead in leads_by_status.Contacted %}
+                            <div class="lead-card">
+                                <div class="card-header">
+                                    <h5 class="card-title">{{ lead.lead_name }}</h5>
+                                    <span class="card-id">{{ lead.lead_id }}</span>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-course">{{ lead.course_of_interest }}</p>
+                                    <p class="card-assigned">{{ lead.assigned_to|default:"Unassigned" }}</p>
+                                </div>
+                                <div class="card-footer">
+                                    <span class="card-date">{{ lead.created_at|date:"d M" }}</span>
+                                    <a href="{% url 'leads:lead_capture_details' lead.id %}" class="card-link">→</a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-column">No leads</div>
+                    {% endif %}
+                    <button type="button" class="scroll-nav-btn scroll-up-btn">▲</button>
+                    <button type="button" class="scroll-nav-btn scroll-down-btn">▼</button>
+
+                    <a href="{% url 'leads:lead_capture_create' %}" class="add-lead-link">+ Add Lead</a>
+                </div>
+            </div>
+
+            <!-- Interested Stage -->
+            <div class="kanban-column">
+                <div class="column-header interested">
+                    <h4 class="column-title">Interested</h4>
+                    <span class="column-count">
+                        {% if leads_by_status.Interested %}{{ leads_by_status.Interested|length }}{% else %}0{% endif %}
+                    </span>
+                </div>
+                <div class="column-cards">
+                    {% if leads_by_status.Interested %}
+                        {% for lead in leads_by_status.Interested %}
+                            <div class="lead-card">
+                                <div class="card-header">
+                                    <h5 class="card-title">{{ lead.lead_name }}</h5>
+                                    <span class="card-id">{{ lead.lead_id }}</span>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-course">{{ lead.course_of_interest }}</p>
+                                    <p class="card-assigned">{{ lead.assigned_to|default:"Unassigned" }}</p>
+                                </div>
+                                <div class="card-footer">
+                                    <span class="card-date">{{ lead.created_at|date:"d M" }}</span>
+                                    <a href="{% url 'leads:lead_capture_details' lead.id %}" class="card-link">→</a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-column">No leads</div>
+                    {% endif %}
+                    <button type="button" class="scroll-nav-btn scroll-up-btn">▲</button>
+                    <button type="button" class="scroll-nav-btn scroll-down-btn">▼</button>
+                    <a href="{% url 'leads:lead_capture_create' %}" class="add-lead-link">+ Add Lead</a>
+                </div>
+            </div>
+
+            <!-- Demo Scheduled Stage -->
+            <div class="kanban-column">
+                <div class="column-header demo-scheduled">
+                    <h4 class="column-title">Demo Scheduled</h4>
+                    <span class="column-count">
+                        {% if leads_by_status.Demo_Scheduled %}{{ leads_by_status.Demo_Scheduled|length }}{% else %}0{% endif %}
+                    </span>
+                </div>
+                <div class="column-cards">
+                    {% if leads_by_status.Demo_Scheduled %}
+                        {% for lead in leads_by_status.Demo_Scheduled %}
+                            <div class="lead-card">
+                                <div class="card-header">
+                                    <h5 class="card-title">{{ lead.lead_name }}</h5>
+                                    <span class="card-id">{{ lead.lead_id }}</span>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-course">{{ lead.course_of_interest }}</p>
+                                    <p class="card-assigned">{{ lead.assigned_to|default:"Unassigned" }}</p>
+                                </div>
+                                <div class="card-footer">
+                                    <span class="card-date">{{ lead.created_at|date:"d M" }}</span>
+                                    <a href="{% url 'leads:lead_capture_details' lead.id %}" class="card-link">→</a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-column">No leads</div>
+                    {% endif %}
+                    <button type="button" class="scroll-nav-btn scroll-up-btn">▲</button>
+                    <button type="button" class="scroll-nav-btn scroll-down-btn">▼</button>
+                    <a href="{% url 'leads:lead_capture_create' %}" class="add-lead-link">+ Add Lead</a>
+                </div>
+            </div>
+
+            <!-- Enrolled Stage -->
+            <div class="kanban-column">
+                <div class="column-header enrolled">
+                    <h4 class="column-title">Enrolled</h4>
+                    <span class="column-count">
+                        {% if leads_by_status.Enrolled %}{{ leads_by_status.Enrolled|length }}{% else %}0{% endif %}
+                    </span>
+                     
+                </div>
+                <div class="column-cards">
+                    {% if leads_by_status.Enrolled %}
+                        {% for lead in leads_by_status.Enrolled %}
+                            <div class="lead-card card-success">
+                                <div class="card-header">
+                                    <h5 class="card-title">{{ lead.lead_name }}</h5>
+                                    <span class="card-id">{{ lead.lead_id }}</span>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-course">{{ lead.course_of_interest }}</p>
+                                    <p class="card-assigned">{{ lead.assigned_to|default:"Unassigned" }}</p>
+                                </div>
+                                <div class="card-footer">
+                                    <span class="card-date">{{ lead.created_at|date:"d M" }}</span>
+                                    <a href="{% url 'leads:lead_capture_details' lead.id %}" class="card-link">→</a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-column">No leads</div>
+                    {% endif %}
+                    <button type="button" class="scroll-nav-btn scroll-up-btn">▲</button>
+                    <button type="button" class="scroll-nav-btn scroll-down-btn">▼</button>
+                    
+                    <a href="{% url 'leads:lead_capture_create' %}" class="add-lead-link">+ Add Lead</a>
+                </div>
+            </div>
+
+            <!-- Lost Stage -->
+            <div class="kanban-column">
+                <div class="column-header lost">
+                    <h4 class="column-title">Lost</h4>
+                    <span class="column-count">
+                        {% if leads_by_status.Lost %}{{ leads_by_status.Lost|length }}{% else %}0{% endif %}
+                    </span>
+                </div>
+                <div class="column-cards">
+                    {% if leads_by_status.Lost %}
+                        {% for lead in leads_by_status.Lost %}
+                            <div class="lead-card card-lost">
+                                <div class="card-header">
+                                    <h5 class="card-title">{{ lead.lead_name }}</h5>
+                                    <span class="card-id">{{ lead.lead_id }}</span>
+                                </div>
+                                <div class="card-body">
+                                    <p class="card-course">{{ lead.course_of_interest }}</p>
+                                    <p class="card-assigned">{{ lead.assigned_to|default:"Unassigned" }}</p>
+                                </div>
+                                <div class="card-footer">
+                                    <span class="card-date">{{ lead.created_at|date:"d M" }}</span>
+                                    <a href="{% url 'leads:lead_capture_details' lead.id %}" class="card-link">→</a>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="empty-column">No leads</div>
+                    {% endif %}
+                    <button type="button" class="scroll-nav-btn scroll-up-btn">▲</button>
+                    <button type="button" class="scroll-nav-btn scroll-down-btn">▼</button>
+                    <a href="{% url 'leads:lead_capture_create' %}" class="add-lead-link">+ Add Lead</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
             <!-- All Leads -->
             <section class="all-leads-pipe-section">
                 <div class="content-card-pipe">

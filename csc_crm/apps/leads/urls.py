@@ -16,4 +16,8 @@ urlpatterns = [
     path('call_logs/', call_log_view, name='call_logs'),
     path('delete/<int:id>/', delete_call_log, name='delete_call'),
     path('check-lead/', check_lead_exists, name='check_lead_exists'),
+
+    path('lead/<int:id>/download/', lead_capture_download_pdf, name='lead_capture_download_pdf'),
+
+    
 ]

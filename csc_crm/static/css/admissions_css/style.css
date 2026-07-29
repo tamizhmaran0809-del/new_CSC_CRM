@@ -200,7 +200,7 @@ body{
 }
 
 ::-webkit-scrollbar-thumb{
-    background-color: rgb(255, 202, 43);
+    background-color: rgb(178, 178, 177);
 }
 
 ::-webkit-scrollbar-track{

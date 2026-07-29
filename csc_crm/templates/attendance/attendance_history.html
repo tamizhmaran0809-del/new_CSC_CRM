@@ -80,8 +80,9 @@
 >>>>>>> ad37152 (Your new commit message)
     <form method="GET" class="filter-form" id="filterForm">
 
-        <div class="filter-grid">
+    <div class="filter-grid">
 
+<<<<<<< HEAD
 <<<<<<< HEAD
             <input type="text" name="search" value="{{ request.GET.search }}" placeholder="Search by Name or ID"
                 class="form-control">
@@ -204,9 +205,96 @@
             </div>
 >>>>>>> ad37152 (Your new commit message)
 
+=======
+        <!-- Search -->
+        <div class="field-group">
+            <label>Search Student</label>
+            <div class="input-icon">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" name="search"
+                       value="{{ request.GET.search }}"
+                       placeholder="Search by Name or ID..."
+                       class="form-control">
+            </div>
+>>>>>>> 0be01d7 (Complete blog page UI)
         </div>
 
+        <!-- From Date -->
+        <div class="field-group">
+            <label>From Date</label>
+            <div class="input-icon">
+                <i class="fa-regular fa-calendar"></i>
+                <input type="date"
+                       name="from_date"
+                       value="{{ request.GET.from_date }}"
+                       class="form-control">
+            </div>
+        </div>
+
+        <!-- To Date -->
+        <div class="field-group">
+            <label>To Date</label>
+            <div class="input-icon">
+                <i class="fa-regular fa-calendar"></i>
+                <input type="date"
+                       name="to_date"
+                       value="{{ request.GET.to_date }}"
+                       class="form-control">
+            </div>
+        </div>
+
+        <!-- Status -->
+        <div class="field-group">
+            <label>Status</label>
+            <select name="status" class="form-select">
+                <option value="">All Status</option>
+                <option value="Present"
+                    {% if request.GET.status == "Present" %}selected{% endif %}>
+                    Present
+                </option>
+                <option value="Absent"
+                    {% if request.GET.status == "Absent" %}selected{% endif %}>
+                    Absent
+                </option>
+                <option value="Late"
+                    {% if request.GET.status == "Late" %}selected{% endif %}>
+                    Late
+                </option>
+            </select>
+        </div>
+
+        <!-- Batch -->
+        <div class="field-group">
+            <label>Batch</label>
+            <select name="batch" class="form-select">
+                <option value="">All Batches</option>
+
+                {% for batch in filter.form.batch.field.queryset %}
+                <option value="{{ batch.id }}"
+                    {% if request.GET.batch == batch.id|stringformat:'s' %}selected{% endif %}>
+                    {{ batch.batch_name }} ({{ batch.course.course_name }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Course -->
+        <div class="field-group">
+            <label>Course</label>
+            <select name="course_name" class="form-select">
+                <option value="">All Courses</option>
+
+                {% for course in courses %}
+                <option value="{{ course.course_name }}">
+                    {{ course.course_name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Buttons -->
         <div class="filter-actions">
+<<<<<<< HEAD
             <button type="button" class="clear-btn btn btn-outline-secondary" id="resetBtn">
 <<<<<<< HEAD
                 Reset
@@ -217,15 +305,31 @@
             </button> -->
 =======
                 <i class="fa-solid fa-rotate-left"></i> Reset
+=======
+
+            <button type="button"
+                    class="clear-btn"
+                    id="resetBtn">
+                <i class="fa-solid fa-rotate-left"></i>
+                Reset
+>>>>>>> 0be01d7 (Complete blog page UI)
             </button>
 
-            <button type="submit" class="btn btn-search">
-                <i class="fa-solid fa-magnifying-glass"></i> Search
+            <button type="submit"
+                    class="btn-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Search
             </button>
+<<<<<<< HEAD
 >>>>>>> ad37152 (Your new commit message)
+=======
+
+>>>>>>> 0be01d7 (Complete blog page UI)
         </div>
 
-    </form>
+    </div>
+
+</form>
 
     <div>
 <<<<<<< HEAD
@@ -307,12 +411,16 @@
     </form>
 
     <!-- ============ TABLE ============ -->
+<<<<<<< HEAD
 >>>>>>> ad37152 (Your new commit message)
     <div class="report-card">
+=======
+    <div class="report-card" >
+>>>>>>> 0be01d7 (Complete blog page UI)
 
         <div class="table-responsive">
 
-            <table class="table">
+            <table class="table" >
 
                 <thead>
                     <tr>
@@ -440,10 +548,10 @@
                                     <i class="fa-solid fa-ellipsis-vertical"></i>
                                 </button>
                                 <div class="row-menu-dropdown">
-                                    <a href="#" class="row-menu-item row-view-btn" data-id="{{ record.enrollment.student.id }}">
-                                        <i class="fa-regular fa-eye"></i> View
-                                    </a>
-                                    <a href="#" class="row-menu-item row-edit-btn" data-id="{{ record.enrollment.student.id }}">
+                                    <a href="{% url 'view_student' record.enrollment.student.id %}" class="row-menu-item row-view-btn">
+    <i class="fa-regular fa-eye"></i> View
+</a>
+                                    <a href="" class="row-menu-item row-edit-btn" >
                                         <i class="fa-regular fa-pen-to-square"></i> Edit
                                     </a>
                                 </div>
@@ -471,6 +579,7 @@
 
             </table>
 
+<<<<<<< HEAD
 <<<<<<< HEAD
             <!-- NEW MODAL START -->
 
@@ -550,6 +659,8 @@
                 </div>
 
             </div>
+=======
+>>>>>>> 0be01d7 (Complete blog page UI)
 
 <<<<<<< HEAD
             <!-- NEW MODAL END -->

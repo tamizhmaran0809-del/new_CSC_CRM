@@ -714,6 +714,50 @@ def attendance_history_page(request):
     )
 
 
+def attendance_history_page(request):
+
+    records = Attendance.objects.select_related(
+        'enrollment',
+        'batch'
+    ).order_by('-attendance_date')
+
+    courses = Course.objects.all()
+
+    attendance_filter = AttendanceFilter(
+        request.GET,
+        queryset=records
+    )
+
+    filtered_records = attendance_filter.qs
+
+    # ---- Stat card numbers (based on the filtered set shown in the table) ----
+
+    total_records = filtered_records.count()
+    total_present = filtered_records.filter(status="Present").count()
+    total_absent = filtered_records.filter(status="Absent").count()
+    total_late = filtered_records.filter(status="Late").count()
+
+    avg_attendance = round(
+        ((total_present + total_late) / total_records) * 100,
+        2
+    ) if total_records else 0
+
+    context = {
+        "filter": attendance_filter,
+        "records": filtered_records,
+        "courses": courses,
+        "total_records": total_records,
+        "total_present": total_present,
+        "total_absent": total_absent,
+        "avg_attendance": avg_attendance,
+    }
+
+    return render(
+        request,
+        'attendance/attendance_history.html',
+        context
+    )
+
 def attendance_export(request):
 
     records = Attendance.objects.select_related(
@@ -731,11 +775,14 @@ def attendance_export(request):
         'trainer'
     ).order_by('-attendance_date')
 
-    # If the user ticked specific rows in the table, export only those —
-    # otherwise fall back to whatever the filter form/GET params say.
+    attendance_filter = AttendanceFilter(request.GET, queryset=records)
+    qs = attendance_filter.qs
+
+    # ---- Restrict to selected rows if any were checked ----
     selected_ids = request.GET.get("selected_ids", "")
 
     if selected_ids:
+<<<<<<< HEAD
 
         id_list = [
             int(i) for i in selected_ids.split(",")
@@ -749,6 +796,11 @@ def attendance_export(request):
         attendance_filter = AttendanceFilter(request.GET, queryset=records)
         qs = attendance_filter.qs
 >>>>>>> ad37152 (Your new commit message)
+=======
+        id_list = [i for i in selected_ids.split(",") if i.strip()]
+        if id_list:
+            qs = qs.filter(id__in=id_list)
+>>>>>>> 0be01d7 (Complete blog page UI)
 
     export_format = request.GET.get("format")
 
@@ -762,7 +814,7 @@ def attendance_export(request):
         headers = ['Date', 'Student', 'Course', 'Batch', 'Status', 'Trainer']
         ws.append(headers)
 
-        # 🪔 Temple Gold Header Style
+        # Header style
         header_fill = PatternFill(
             start_color="FFC000",
             end_color="FFC000",
@@ -789,7 +841,7 @@ def attendance_export(request):
                 trainer_name
             ])
 
-        # 📏 Column Widths (IMPORTANT: moved OUTSIDE loop)
+        # Column Widths (IMPORTANT: kept outside the loop)
         column_widths = {
             'A': 20,
             'B': 25,
@@ -819,7 +871,7 @@ def attendance_export(request):
         doc = SimpleDocTemplate(response, pagesize=A4)
 
         styles = getSampleStyleSheet()
-        title = Paragraph("🪔 Attendance Report", styles['Title'])
+        title = Paragraph("Attendance Report", styles['Title'])
 
         data = [['Date', 'Student', 'Course', 'Batch', 'Status', 'Trainer']]
 
@@ -911,7 +963,6 @@ def student_attendance_summary(request, student_id):
         "percentage": percentage,
         "timeline": timeline
     })
-
 
          # absent tracker
 

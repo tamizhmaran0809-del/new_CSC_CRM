@@ -306,39 +306,14 @@ document.addEventListener("DOMContentLoaded", function () {
     // "View" -> reuse the student summary modal
     document.querySelectorAll(".row-view-btn").forEach(btn => {
 
-        btn.addEventListener("click", function (e) {
-
-            e.preventDefault();
-
-            const studentId = this.dataset.id;
-
-            document.querySelectorAll(".row-menu.open").forEach(m => {
-                m.classList.remove("open");
-            });
-
-            openStudentSummary(studentId);
-
-        });
+        
 
     });
 
     // "Edit" -> hook up to your edit route/modal here
     document.querySelectorAll(".row-edit-btn").forEach(btn => {
 
-        btn.addEventListener("click", function (e) {
-
-            e.preventDefault();
-
-            const studentId = this.dataset.id;
-
-            document.querySelectorAll(".row-menu.open").forEach(m => {
-                m.classList.remove("open");
-            });
-
-            window.location.href = `/attendance/edit/${studentId}/`;
-
-        });
-
+        
     });
 
     // Close any open dropdown when clicking outside of it
@@ -694,7 +669,38 @@ document.addEventListener(
 document.addEventListener("DOMContentLoaded", function () {
 
     const selectAll = document.getElementById("selectAll");
+    const countLabel = document.getElementById("selectedCountLabel");
+    const selectedIdsInput = document.getElementById("selectedIdsInput");
 
+    // Show 0 by default when the page loads
+    updateSelectedCount();
+
+    function updateSelectedCount() {
+
+        const checkedBoxes = document.querySelectorAll(".row-check:checked");
+        const checkedCount = checkedBoxes.length;
+
+        if (countLabel) {
+            countLabel.innerText = `${checkedCount} rows selected`;
+        }
+
+        if (selectedIdsInput) {
+            const ids = Array.from(checkedBoxes).map(cb => cb.value);
+            selectedIdsInput.value = ids.join(",");
+        }
+
+        // Keep "select all" in sync: checked only when every row is checked
+        if (selectAll) {
+
+            const totalCount = document.querySelectorAll(".row-check").length;
+
+            selectAll.checked = totalCount > 0 && checkedCount === totalCount;
+
+        }
+
+    }
+
+    // "Select all" checkbox toggles every row checkbox
     if (selectAll) {
 
         selectAll.addEventListener("change", function () {
@@ -703,9 +709,22 @@ document.addEventListener("DOMContentLoaded", function () {
                 cb.checked = selectAll.checked;
             });
 
+            updateSelectedCount();
+
         });
 
     }
 
+<<<<<<< HEAD
 });
 >>>>>>> ad37152 (Your new commit message)
+=======
+    // Each row checkbox updates the count when clicked individually
+    document.querySelectorAll(".row-check").forEach(cb => {
+
+        cb.addEventListener("change", updateSelectedCount);
+
+    });
+
+});
+>>>>>>> 0be01d7 (Complete blog page UI)

@@ -229,7 +229,7 @@ SCROLLBAR*/
 
 ::-webkit-scrollbar-thumb{
 
-    background:var(--secondary);
+    background:rgb(159, 159, 159);
 
     border-radius:20px;
 
